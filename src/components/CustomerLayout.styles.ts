@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const styles: Record<string, React.CSSProperties> = {
+export const styles = {
   appContainer: {
     display: 'flex',
     flexDirection: 'column',
@@ -383,4 +383,4 @@ export const styles: Record<string, React.CSSProperties> = {
     textAlign: 'center',
     flex: 1,
   },
-};
+} satisfies Record<string, React.CSSProperties>;
