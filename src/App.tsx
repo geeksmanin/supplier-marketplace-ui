@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ToastProvider, UIRegistry, PortalConfigModal, HelpGuide } from '@geeksman/core-ui';
-import { PortalSettingsProvider, PortalPostLoginRedirect, usePortalSettings } from '@geeksman/tenant';
+import { PortalSettingsProvider, PortalPostLoginRedirect, PortalAppInstallBanner, usePortalSettings } from '@geeksman/tenant';
 import { Login } from './pages/Login';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { CustomerLayout } from './components/CustomerLayout';
@@ -136,6 +136,7 @@ export const App: React.FC = () => {
     <ToastProvider>
       <PortalSettingsProvider portalCode="supplier_marketplace">
         <PortalConfigModal />
+        <PortalAppInstallBanner portalCode="supplier_marketplace" defaultAppName="Supplier Marketplace" dismissStorageKey="supplier_marketplace_install_dismissed_until" />
         <HashRouter>
           <PortalPostLoginRedirect portalCode="supplier_marketplace" expectedDefault="/catalog" />
           <Routes>
