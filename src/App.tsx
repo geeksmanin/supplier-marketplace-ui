@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ToastProvider, UIRegistry, PortalConfigModal, HelpGuide } from '@geeksman/core-ui';
 import { PortalSettingsProvider, PortalPostLoginRedirect, PortalAppInstallBanner, usePortalSettings } from '@geeksman/tenant';
-import { Login } from './pages/Login';
+const Login = React.lazy(() => import('./pages/Login').then((m) => ({ default: m.Login })));
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { CustomerLayout } from './components/CustomerLayout';
 import Overlays from './components/Overlays';
@@ -139,6 +139,7 @@ export const App: React.FC = () => {
         <PortalAppInstallBanner portalCode="supplier_marketplace" defaultAppName="Supplier Marketplace" dismissStorageKey="supplier_marketplace_install_dismissed_until" />
         <HashRouter>
           <PortalPostLoginRedirect portalCode="supplier_marketplace" expectedDefault="/catalog" />
+          <React.Suspense fallback={null}>
           <Routes>
             <Route path="/login" element={<Login />} />
 
@@ -167,6 +168,7 @@ export const App: React.FC = () => {
 
             <Route path="*" element={<MarketplaceDefaultRedirect />} />
           </Routes>
+          </React.Suspense>
         </HashRouter>
         <Overlays
           showInstallBanner={showInstallBanner}
