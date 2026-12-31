@@ -1,69 +1,15 @@
-import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { apiClient, Button, useToast } from '@geeksman/core-ui';
-
-interface CartItem {
-  product_id: number;
-  product_name: string;
-  variant_id: number;
-  variant_name: string;
-  sku_code: string;
-  price: number;
-  quantity: number;
-  packings: Array<{ unit: string; quantity: number }>;
-}
+import { Button } from '@geeksman/core-ui';
+import { useMarketplaceCart } from '../hooks/useMarketplaceCart';
 
 export function Cart() {
-  const navigate = useNavigate();
-  const { showToast } = useToast();
-  const [items, setItems] = useState<CartItem[]>([]);
-
-  useEffect(() => {
-    const cart = JSON.parse(localStorage.getItem('marketplace_cart') || '[]');
-    setItems(cart);
-  }, []);
-
-  const handleRemove = (idx: number) => {
-    const updated = items.filter((_, i) => i !== idx);
-    setItems(updated);
-    localStorage.setItem('marketplace_cart', JSON.stringify(updated));
-    showToast('Item removed from cart', 'success');
-  };
-
-  const handleCheckout = async () => {
-    if (items.length === 0) return;
-
-    // Send order request to backend.
-    const orderPayload = {
-      items: items.map((item) => ({
-        vendor_product_id: item.product_id,
-        vendor_variant_id: item.variant_id,
-        quantity: item.quantity,
-        price: item.price,
-      })),
-    };
-
-    try {
-      // In real marketplace checkout: creates a PO/Requisition or internal rfq order
-      await apiClient.post('/rfq/orders', orderPayload);
-      showToast('Order placed successfully!', 'success');
-      localStorage.removeItem('marketplace_cart');
-      setItems([]);
-      navigate('/');
-    } catch (err: any) {
-      console.error(err);
-      showToast(err.response?.data?.message || 'Failed to checkout', 'error');
-    }
-  };
-
-  const totalAmount = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  const { items, totalAmount, handleRemove, handleCheckout, onContinueShopping } = useMarketplaceCart();
 
   return (
     <div className="bg-slate-900 min-h-screen text-slate-100 p-6">
       <div className="max-w-[800px] mx-auto bg-slate-800 border border-slate-700 rounded-2xl p-8 space-y-6">
         <div className="flex justify-between items-center border-b border-slate-700/50 pb-4">
           <h1 className="text-2xl font-bold text-slate-100">Shopping Cart</h1>
-          <Button onClick={() => navigate('/')} variant="secondary">
+          <Button onClick={onContinueShopping} variant="secondary">
             Continue Shopping
           </Button>
         </div>
