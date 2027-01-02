@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, DataTable, Column, ConfirmModal, EditIcon, DeleteIcon } from '@geeksman/core-ui';
+import { Button, DataTable, Column, ConfirmModal, TableRowActions } from '@geeksman/core-ui';
 import type { CategoryItem, CategoryListProps } from './CategoryList.types';
 export type { CategoryItem, CategoryListProps } from './CategoryList.types';
 
@@ -48,37 +48,14 @@ export const CategoryListDesktop: React.FC<CategoryListProps> = ({
       key: 'action',
       label: 'Actions',
       align: 'center',
-      width: '180px',
+      width: '80px',
       render: (_, cat) => (
-        <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', alignItems: 'center' }}>
-          <button 
-            style={{ border: 'none', background: 'none', cursor: 'pointer', padding: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2563eb' }} 
-            onClick={() => handleOpenEdit(cat)}
-            title="Edit Category"
-          >
-            <EditIcon size={16} strokeWidth={2.5} />
-          </button>
-          <button 
-            style={{ 
-              border: 'none', 
-              backgroundColor: '#fef2f2', 
-              cursor: 'pointer', 
-              padding: '6px', 
-              borderRadius: '8px', 
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'center', 
-              color: '#ef4444',
-              transition: 'all 0.15s ease'
-            }} 
-            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#fee2e2'}
-            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#fef2f2'}
-            onClick={() => handleDelete(cat.id)}
-            title="Delete Category"
-          >
-            <DeleteIcon size={16} strokeWidth={2.5} />
-          </button>
-        </div>
+        <TableRowActions
+          onEdit={() => handleOpenEdit(cat)}
+          onDelete={() => handleDelete(cat.id)}
+          editTitle="Edit Category"
+          deleteTitle="Delete Category"
+        />
       )
     }
   ];

@@ -151,7 +151,7 @@ export function getAvailableAgentsMeta(tenantCode?: string): AvailableAgentMeta[
       name: 'Samvad Assistant',
       description: 'System operations, operating branch, typography settings & PWA updates',
       avatarIcon: 'samwad-assistant',
-      isEnabled: true,
+      isEnabled: isEnabled('agent-system', 'system'),
     },
     {
       id: 'agent-stock',
@@ -246,6 +246,21 @@ export function isAllowedSamwadAgent(agent: SamwadAgent | any | string, tenantCo
 
   if (!isAgentVisible) {
     return false;
+  }
+
+  // RBAC Role Permission Check for Samwad Agents
+  const rawPerms = typeof localStorage !== 'undefined' ? localStorage.getItem('user_permissions') : null;
+  if (rawPerms && !rawPerms.includes('"*"') && !rawPerms.includes('"admin"')) {
+    const hasAnyAgentPerm = /"access_[a-z0-9_]+_agent"/.test(rawPerms);
+    if (hasAnyAgentPerm) {
+      const permSlug = (normalizedSlug === 'purchase-order' || normalizedSlug === 'purchase-invoice')
+        ? 'purchase'
+        : normalizedSlug;
+      const requiredPerm = `access_${permSlug.replace(/-/g, '_')}_agent`;
+      if (!rawPerms.includes(`"${requiredPerm}"`)) {
+        return false;
+      }
+    }
   }
 
   if (typeof agent === 'string') {

@@ -1,6 +1,6 @@
 import React from 'react';
-import { Button, Column, DataTable, DecimalInput, Input, Select, SeriesSelectorPill, UseDocumentSeriesResult } from '@geeksman/core-ui';
-import { Plus, Trash2, Edit2, Package, Receipt } from 'lucide-react';
+import { Button, Column, DataTable, DecimalInput, Input, Select, SeriesSelectorPill, TableRowActions, UseDocumentSeriesResult } from '@geeksman/core-ui';
+import { Plus, Package, Receipt } from 'lucide-react';
 import { SalesInvoiceFormData, SalesInvoiceLineItem } from '../SalesInvoiceFormPage.types';
 
 interface SalesInvoiceLinesCanvasDesktopProps {
@@ -415,28 +415,12 @@ export const SalesInvoiceLinesCanvasDesktop: React.FC<SalesInvoiceLinesCanvasDes
               align: 'center',
               render: (_val, _line, idx) =>
                 !isView ? (
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.25rem' }}>
-                    {handleOpenEditModal && (
-                      <button
-                        type="button"
-                        onClick={() => handleOpenEditModal(idx)}
-                        title="Edit Item Details"
-                        style={{ background: 'none', border: 'none', color: '#2563eb', cursor: 'pointer', padding: '2px' }}
-                      >
-                        <Edit2 size={13} />
-                      </button>
-                    )}
-                    {formData.lines.length > 1 && (
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveLine(idx)}
-                        title="Remove Line Item"
-                        style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', padding: '2px' }}
-                      >
-                        <Trash2 size={13} />
-                      </button>
-                    )}
-                  </div>
+                  <TableRowActions
+                    onEdit={handleOpenEditModal ? () => handleOpenEditModal(idx) : undefined}
+                    onDelete={formData.lines.length > 1 ? () => handleRemoveLine(idx) : undefined}
+                    editTitle="Edit Item Details"
+                    deleteTitle="Remove Line Item"
+                  />
                 ) : null,
             },
           ] as Column<SalesInvoiceLineItem>[]}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { ticketingClient } from '../../api/ticketingClient';
 import { defaultBrandResolver } from '../../api/contactsAndBrands';
 import { fetchQueryTypes } from '../../api/queryTypes';
@@ -55,30 +55,47 @@ export function useTicketDetail(id?: string) {
     loadMaster();
   }, []);
 
-  useEffect(() => {
+  const loadTicket = useCallback(async () => {
     if (!id) return;
-    const load = async () => {
-      setLoading(true);
-      setError('');
-      try {
-        const [ticketRes, activitiesRes, brandsRes, queryTypesRes] = await Promise.all([
-          ticketingClient.get('/tickets/detail', { params: { id } }),
-          ticketingClient.get('/tickets/detail/activities', { params: { id } }),
-          defaultBrandResolver.getBrands().catch(() => []),
-          fetchQueryTypes().catch(() => []),
-        ]);
-        setTicket(ticketRes.data?.data || null);
-        setActivities(activitiesRes.data?.data || []);
-        setBrands(brandsRes || []);
-        setQueryTypes(queryTypesRes || []);
-      } catch (err: any) {
-        setError(err.response?.data?.message || err.message || 'Failed to load ticket');
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
+    setLoading(true);
+    setError('');
+    try {
+      const [ticketRes, activitiesRes, brandsRes, queryTypesRes] = await Promise.all([
+        ticketingClient.get('/tickets/detail', { params: { id } }),
+        ticketingClient.get('/tickets/detail/activities', { params: { id } }),
+        defaultBrandResolver.getBrands().catch(() => []),
+        fetchQueryTypes().catch(() => []),
+      ]);
+      setTicket(ticketRes.data?.data || null);
+      setActivities(activitiesRes.data?.data || []);
+      setBrands(brandsRes || []);
+      setQueryTypes(queryTypesRes || []);
+    } catch (err: unknown) {
+      const msg =
+        (err as { response?: { data?: { message?: string } }; message?: string })?.response?.data?.message ||
+        (err instanceof Error ? err.message : 'Failed to load ticket');
+      setError(msg);
+    } finally {
+      setLoading(false);
+    }
   }, [id]);
+
+  useEffect(() => {
+    loadTicket();
+  }, [loadTicket]);
+
+  const handleAssignTicket = useCallback(
+    async (_ticketId: string, payload: { newTeamId: string; newStaffId: string; reason: string }) => {
+      if (!id) return;
+      await ticketingClient.put(`/tickets/${id}`, {
+        assigned_team_id: payload.newTeamId,
+        assigned_staff_id: payload.newStaffId,
+        reason: payload.reason,
+      });
+      await loadTicket();
+    },
+    [id, loadTicket]
+  );
 
   return {
     ticket,
@@ -90,5 +107,6 @@ export function useTicketDetail(id?: string) {
     error,
     copied,
     handleShare,
+    handleAssignTicket,
   };
 }

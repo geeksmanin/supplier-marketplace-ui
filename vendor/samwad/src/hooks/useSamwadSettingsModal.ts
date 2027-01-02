@@ -31,12 +31,6 @@ export function useSamwadSettingsModal({ isOpen, tenantCode }: UseSamwadSettings
   }, [isOpen, tenantCode]);
 
   const handleToggleAgent = (agent: AvailableAgentMeta) => {
-    const currentEnabled = agentsList.filter((a) => a.isEnabled);
-    if (agent.isEnabled && currentEnabled.length <= 1) {
-      showToast('At least one operations assistant must remain active', 'warning');
-      return;
-    }
-
     const nextState = !agent.isEnabled;
     const currentVisibleIds = getVisibleAgentIds(tenantCode);
     const updatedIds = nextState

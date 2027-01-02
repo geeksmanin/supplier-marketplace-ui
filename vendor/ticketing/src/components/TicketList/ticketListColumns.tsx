@@ -1,5 +1,5 @@
 import React from 'react';
-import { ViewIcon, EditIcon, DeleteIcon } from '@geeksman/core-ui';
+import { TableRowActions } from '@geeksman/core-ui';
 import type { Column } from '@geeksman/core-ui';
 import type { Ticket, TicketStatus } from '../../types/ticket';
 
@@ -165,70 +165,16 @@ export function createTicketListColumns(opts: {
       key: 'action',
       label: 'Actions',
       align: 'center',
-      width: '120px',
+      width: '80px',
       render: (_, row) => (
-        <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', justifyContent: 'center' }}>
-          <button
-            type="button"
-            onClick={() => onView(row)}
-            style={{
-              backgroundColor: 'var(--bg-secondary)',
-              border: '1px solid var(--border-color)',
-              cursor: 'pointer',
-              color: 'var(--text-secondary)',
-              padding: '0.35rem',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: '8px',
-              transition: 'all 0.15s ease',
-              boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
-            }}
-            title="View Details"
-          >
-            <ViewIcon width="14" height="14" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onEdit(row)}
-            style={{
-              backgroundColor: '#f5f3ff',
-              border: '1px solid #ddd6fe',
-              cursor: 'pointer',
-              color: '#7c3aed',
-              padding: '0.35rem',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: '8px',
-              transition: 'all 0.15s ease',
-              boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
-            }}
-            title="Edit"
-          >
-            <EditIcon width="14" height="14" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onDelete(row.id)}
-            style={{
-              backgroundColor: '#fef2f2',
-              border: '1px solid #fecaca',
-              cursor: 'pointer',
-              color: '#ef4444',
-              padding: '0.35rem',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: '8px',
-              transition: 'all 0.15s ease',
-              boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
-            }}
-            title="Delete"
-          >
-            <DeleteIcon width="14" height="14" />
-          </button>
-        </div>
+        <TableRowActions
+          onView={() => onView(row)}
+          onEdit={() => onEdit(row)}
+          onDelete={() => onDelete(row.id)}
+          viewTitle="View Details"
+          editTitle="Edit"
+          deleteTitle="Delete"
+        />
       ),
     },
   ];

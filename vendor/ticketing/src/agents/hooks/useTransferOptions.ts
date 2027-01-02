@@ -5,6 +5,7 @@ import { ticketingClient } from '../../api/ticketingClient';
 export interface TransferTeamOption {
   id: string;
   name: string;
+  auto_include_all_staff?: boolean;
   member_ids?: string[];
   member_user_ids?: string[];
 }
@@ -119,17 +120,21 @@ export function useTransferOptions(isOpen: boolean, targetTeamId: string) {
     let filtered = staffList;
     if (targetTeamId) {
       const selectedTeam = teams.find((t) => t.id === targetTeamId);
-      const explicitMemberIds =
-        selectedTeam?.member_ids || selectedTeam?.member_user_ids || targetTeamMemberIds || [];
-      const teamMatched = staffList.filter(
-        (s) =>
-          s.team_id === targetTeamId ||
-          (Array.isArray(explicitMemberIds) &&
-            (explicitMemberIds.includes(s.id) ||
-              (s.employee_id && explicitMemberIds.includes(s.employee_id))))
-      );
-      if (teamMatched.length > 0) {
-        filtered = teamMatched;
+      if (selectedTeam?.auto_include_all_staff) {
+        filtered = staffList;
+      } else {
+        const explicitMemberIds =
+          selectedTeam?.member_ids || selectedTeam?.member_user_ids || targetTeamMemberIds || [];
+        const teamMatched = staffList.filter(
+          (s) =>
+            s.team_id === targetTeamId ||
+            (Array.isArray(explicitMemberIds) &&
+              (explicitMemberIds.includes(s.id) ||
+                (s.employee_id && explicitMemberIds.includes(s.employee_id))))
+        );
+        if (teamMatched.length > 0) {
+          filtered = teamMatched;
+        }
       }
     }
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
+import { CopyPhoneButton } from '../../agents/staff/CopyPhoneButton';
 import type { Ticket, QueryType, SubqueryType } from '../../types/ticket';
 
 interface TicketDetailSidebarProps {
@@ -155,8 +156,9 @@ export const TicketDetailSidebar: React.FC<TicketDetailSidebarProps> = ({
                 )}
               </div>
               {ticket.caller_phone && (
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '0.1rem' }}>
-                  📞 {ticket.caller_phone}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '0.15rem', flexWrap: 'wrap' }}>
+                  <span>📞 {ticket.caller_phone}</span>
+                  <CopyPhoneButton phone={ticket.caller_phone} testId="ticket-detail-copy-phone-btn" />
                 </div>
               )}
               {ticket.caller_email && (

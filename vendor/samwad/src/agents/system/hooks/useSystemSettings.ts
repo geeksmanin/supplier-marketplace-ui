@@ -111,10 +111,6 @@ export function useSystemSettings(): UseSystemSettingsReturn {
 
       let updated: string[];
       if (isCurrentlyActive) {
-        if (agentSlug === 'stock' || agentSlug === 'system') {
-          showToast(`Cannot disable core ${agentSlug} agent`, 'warning');
-          return;
-        }
         updated = currentAllowed.filter((a) => {
           const clean = a.replace(/^(agent-|thr-agent-|thr-)/, '');
           return clean !== agentSlug && a !== agentSlug;

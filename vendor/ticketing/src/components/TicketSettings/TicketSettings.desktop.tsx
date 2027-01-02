@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, ConfirmModal, EditIcon, DeleteIcon, DataTable, Column, AlignLeftIcon, LayersIcon } from '@geeksman/core-ui';
+import { Button, ConfirmModal, TableRowActions, DataTable, Column, AlignLeftIcon, LayersIcon } from '@geeksman/core-ui';
 import { User, Users, Plus } from 'lucide-react';
 import { TicketSettingsProps, TicketingAssignmentRule } from './TicketSettings';
 import { TicketRuleFormDesktop } from './TicketRuleForm.desktop';
@@ -170,16 +170,14 @@ export const TicketSettingsDesktop: React.FC<TicketSettingsProps> = ({
       key: 'actions',
       label: 'Actions',
       align: 'center',
-      width: '120px',
+      width: '80px',
       render: (_, row) => (
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem' }} onClick={(e) => e.stopPropagation()}>
-          <button onClick={() => handleOpenEdit(row)} style={{ border: 'none', background: 'none', color: '#4b5563', cursor: 'pointer', padding: 0 }} title="Edit">
-            <EditIcon width={16} height={16} />
-          </button>
-          <button onClick={() => setDeleteConfirmId(row.id)} style={{ border: 'none', background: 'none', color: '#ef4444', cursor: 'pointer', padding: 0 }} title="Delete">
-            <DeleteIcon width={16} height={16} />
-          </button>
-        </div>
+        <TableRowActions
+          onEdit={() => handleOpenEdit(row)}
+          onDelete={() => setDeleteConfirmId(row.id)}
+          editTitle="Edit"
+          deleteTitle="Delete"
+        />
       ),
     },
   ];
