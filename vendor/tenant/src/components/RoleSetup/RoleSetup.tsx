@@ -214,13 +214,13 @@ export const RoleSetup: React.FC<RoleSetupProps> = ({
                           </label>
                           {isSelected && (
                             <Select
-                              value={permissionScopes[perm.id] || 'all'}
+                              value={permissionScopes[perm.id] || (Array.isArray(perm.supported_scopes) && perm.supported_scopes.length > 0 ? perm.supported_scopes[perm.supported_scopes.length - 1] : 'all')}
                               onChange={(val) => handleScopeChange(perm.id, String(val))}
                               options={[
                                 { value: 'all', label: 'All' },
                                 { value: 'ownTeam', label: 'Own Team' },
                                 { value: 'own', label: 'Own Only' },
-                              ]}
+                              ].filter((opt) => !Array.isArray(perm.supported_scopes) || perm.supported_scopes.length === 0 || perm.supported_scopes.includes(opt.value))}
                               style={{ minWidth: '100px', width: '100px', fontSize: '0.75rem' }}
                             />
                           )}

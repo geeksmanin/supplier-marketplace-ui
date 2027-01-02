@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Button, useMediaQuery } from '@geeksman/core-ui';
 import { CommentThread } from '@geeksman/comments';
@@ -6,6 +6,7 @@ import type { TicketStatus } from '../../types/ticket';
 import { useTicketDetail } from './useTicketDetail';
 import { TimelineActivityItem } from './TicketDetailTimeline';
 import { TicketDetailSidebar } from './TicketDetailSidebar';
+import { StaffTicketTransferModal } from '../../agents/staff/StaffTicketTransferModal';
 
 const statusBadgeStyle = (status: TicketStatus): React.CSSProperties => {
   const colors: Record<TicketStatus, { bg: string; text: string }> = {
@@ -40,7 +41,8 @@ export const TicketDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const isDesktop = useMediaQuery('(min-width: 992px)');
-  const { ticket, activities, brands, queryTypes, supportLevels, loading, error, copied, handleShare } =
+  const [showAssignModal, setShowAssignModal] = useState(false);
+  const { ticket, activities, brands, queryTypes, supportLevels, loading, error, copied, handleShare, handleAssignTicket } =
     useTicketDetail(id);
 
   if (loading) {
@@ -178,6 +180,14 @@ export const TicketDetail: React.FC = () => {
             </Button>
             <Button
               variant="secondary"
+              data-testid="ticket-detail-assign-btn"
+              onClick={() => setShowAssignModal(true)}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+            >
+              {ticket.assigned_staff_id || ticket.assigned_to ? '↗️ Transfer' : '👤 Assign Ticket'}
+            </Button>
+            <Button
+              variant="secondary"
               onClick={() => navigate('/tickets/new', { state: { duplicateTicket: ticket } })}
               style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
             >
@@ -256,6 +266,27 @@ export const TicketDetail: React.FC = () => {
           subquery={subquery}
         />
       </div>
+
+      {showAssignModal && (
+        <StaffTicketTransferModal
+          key={ticket.id}
+          isOpen={showAssignModal}
+          onClose={() => setShowAssignModal(false)}
+          onTransfer={handleAssignTicket}
+          ticket={{
+            id: ticket.id,
+            ticket_number: ticket.id.slice(0, 8),
+            title: ticket.title,
+            category: ticket.query_type_id || 'Support',
+            status: ticket.status,
+            priority: ticket.priority || 'medium',
+            team_id: ticket.assigned_team_id || '',
+            assigned_to_id: ticket.assigned_staff_id || '',
+            assigned_to_name: ticket.assigned_to?.name || '',
+            created_at: ticket.created_at,
+          }}
+        />
+      )}
     </div>
   );
 };
