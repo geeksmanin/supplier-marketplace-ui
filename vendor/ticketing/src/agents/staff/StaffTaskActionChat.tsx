@@ -208,7 +208,7 @@ export const StaffTaskActionChat: React.FC<StaffTaskActionChatProps> = ({
       appendAction({
         role: 'assistant',
         kind: 'pending',
-        text: `Pending group tickets (${summary.pendingCount}):`,
+        text: `Pending group tasks (${summary.pendingCount}):`,
       });
       return;
     }
@@ -222,7 +222,7 @@ export const StaffTaskActionChat: React.FC<StaffTaskActionChatProps> = ({
         appendAction({
           role: 'assistant',
           kind: 'text',
-          text: `Created Group Ticket "${created.title}"`,
+          text: `Created Group Task "${created.title}"`,
         });
       }
     });
@@ -242,7 +242,7 @@ export const StaffTaskActionChat: React.FC<StaffTaskActionChatProps> = ({
               <Pin size={14} className="task-accent-icon" /> Task Actions
             </div>
             <div style={{ fontSize: 12, opacity: 0.7 }}>
-              Free-form Group Tickets &amp; WhatsApp-style team discussion
+              Free-form Group Tasks &amp; WhatsApp-style team discussion
             </div>
           </div>
         </div>
@@ -360,7 +360,7 @@ export const StaffTaskActionChat: React.FC<StaffTaskActionChatProps> = ({
             appendAction({
               role: 'assistant',
               kind: 'pending',
-              text: `Pending group tickets (${summary.pendingCount}):`,
+              text: `Pending group tasks (${summary.pendingCount}):`,
             })
           }
         >
@@ -371,7 +371,7 @@ export const StaffTaskActionChat: React.FC<StaffTaskActionChatProps> = ({
           className="task-agent-pill active"
           onClick={() => onSetInlineCreateOpen?.(true)}
         >
-          + New Group Ticket
+          + New Group Task
         </button>
       </div>
 

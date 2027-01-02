@@ -170,8 +170,8 @@ export const StaffTaskDetailPane: React.FC<StaffTaskDetailPaneProps> = ({
         ]
       : []),
     {
-      id: 'delete-group-ticket',
-      label: 'Delete Group Ticket',
+      id: 'delete-group-task',
+      label: 'Delete Group Task',
       icon: <Trash2 size={15} />,
       variant: 'danger',
       onClick: onOpenDeleteConfirm,
