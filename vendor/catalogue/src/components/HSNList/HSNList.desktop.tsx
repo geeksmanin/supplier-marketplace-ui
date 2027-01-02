@@ -1,6 +1,6 @@
 import React from 'react';
-import { Button, DataTable, Column, ConfirmModal } from '@geeksman/core-ui';
-import { BookOpen, BookmarkCheck, BookmarkPlus, Edit2, Layers, Plus, Trash2 } from 'lucide-react';
+import { Button, DataTable, Column, ConfirmModal, TableRowActions } from '@geeksman/core-ui';
+import { BookOpen, BookmarkCheck, BookmarkPlus, Layers, Plus } from 'lucide-react';
 import { hsnStyles } from './HSNList.styles';
 import type { HSNItem, HSNListViewProps, HSNReferenceItem } from './HSNList.types';
 
@@ -71,28 +71,14 @@ export const HSNListDesktop: React.FC<HSNListViewProps> = ({
       },
     },
     {
-      key: 'action', label: 'Actions', align: 'center', width: '100px',
+      key: 'action', label: 'Actions', align: 'center', width: '80px',
       render: (_, hsn) => (
-        <div style={{ display: 'inline-flex', gap: '0.5rem', justifyContent: 'center', alignItems: 'center' }}>
-          <button
-            type="button"
-            onClick={() => handleOpenEdit(hsn)}
-            title="Edit HSN"
-            aria-label="Edit HSN"
-            style={{ border: 'none', background: 'none', color: '#2563eb', cursor: 'pointer', padding: '4px', display: 'inline-flex', alignItems: 'center' }}
-          >
-            <Edit2 size={15} />
-          </button>
-          <button
-            type="button"
-            onClick={() => handleDelete(hsn.id)}
-            title="Delete HSN"
-            aria-label="Delete HSN"
-            style={{ border: 'none', background: 'none', color: '#ef4444', cursor: 'pointer', padding: '4px', display: 'inline-flex', alignItems: 'center' }}
-          >
-            <Trash2 size={15} />
-          </button>
-        </div>
+        <TableRowActions
+          onEdit={() => handleOpenEdit(hsn)}
+          onDelete={() => handleDelete(hsn.id)}
+          editTitle="Edit HSN"
+          deleteTitle="Delete HSN"
+        />
       ),
     },
   ];

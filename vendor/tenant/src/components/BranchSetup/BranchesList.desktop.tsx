@@ -1,12 +1,10 @@
 import React, { useState, useMemo } from 'react';
-import { Button, Input, DataTable, Column } from '@geeksman/core-ui';
+import { Button, Input, DataTable, Column, TableRowActions } from '@geeksman/core-ui';
 import {
   Building2,
   Search,
   Plus,
   RefreshCw,
-  Edit,
-  Trash2,
   CheckCircle2,
   XCircle,
   Network,
@@ -190,21 +188,15 @@ export const BranchesListDesktop: React.FC<BranchesListDesktopProps> = ({
     {
       key: 'actions',
       label: 'Actions',
-      width: '110px',
+      width: '80px',
       align: 'center',
       render: (_, b) => (
-        <div style={styles.rowActions} onClick={(e) => e.stopPropagation()}>
-          <button type="button" onClick={() => onEdit(b.id)} style={styles.iconBtn} title="Edit Branch">
-            <Edit size={16} />
-          </button>
-          {!b.is_head_office ? (
-            <button type="button" onClick={(e) => onDelete(b.id, e)} style={styles.deleteIconBtn} title="Delete Branch">
-              <Trash2 size={16} />
-            </button>
-          ) : (
-            <span style={styles.spacer28} />
-          )}
-        </div>
+        <TableRowActions
+          onEdit={() => onEdit(b.id)}
+          onDelete={!b.is_head_office ? (e) => onDelete(b.id, e) : undefined}
+          editTitle="Edit Branch"
+          deleteTitle="Delete Branch"
+        />
       ),
     },
   ];

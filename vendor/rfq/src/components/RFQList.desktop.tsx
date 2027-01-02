@@ -1,5 +1,5 @@
 import React from 'react';
-import { DataTable, Button, Input } from '@geeksman/core-ui';
+import { DataTable, Button, Input, TableRowActions } from '@geeksman/core-ui';
 import type { RFQ } from './RFQList.types';
 
 interface RFQListDesktopProps {
@@ -48,24 +48,20 @@ export const RFQListDesktop: React.FC<RFQListDesktopProps> = ({
     {
       key: 'actions',
       label: 'Actions',
-      width: '120px',
-      render: (_val: any, row: RFQ) => (
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
-          <Button
-            variant="secondary"
-            onClick={() => onNavigate?.(`/rfqs/${row.id}/edit${window.location.search}`)}
-            style={{ padding: '0.25rem 0.5rem', fontSize: '0.8rem' }}
-          >
-            Edit
-          </Button>
-          <Button
-            variant="primary"
-            onClick={() => onNavigate?.(`/rfqs/compare/${row.id}${window.location.search}`)}
-            style={{ padding: '0.25rem 0.5rem', fontSize: '0.8rem' }}
-          >
-            Compare
-          </Button>
-        </div>
+      width: '80px',
+      align: 'center' as const,
+      render: (_val: unknown, row: RFQ) => (
+        <TableRowActions
+          onEdit={() => onNavigate?.(`/rfqs/${row.id}/edit${window.location.search}`)}
+          editTitle="Edit"
+          extraItems={[
+            {
+              key: 'compare',
+              label: 'Compare',
+              onClick: () => onNavigate?.(`/rfqs/compare/${row.id}${window.location.search}`),
+            },
+          ]}
+        />
       )
     }
   ];

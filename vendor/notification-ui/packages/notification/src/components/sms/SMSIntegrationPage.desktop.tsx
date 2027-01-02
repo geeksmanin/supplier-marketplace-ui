@@ -4,8 +4,7 @@ import {
   DataTable,
   Column,
   ConfirmModal,
-  EditIcon,
-  DeleteIcon,
+  TableRowActions,
   ViewIcon,
 } from '@geeksman/core-ui';
 import type { SMSActiveTab, SMSGatewayViewProps } from '../../hooks/useSMSGateway';
@@ -145,32 +144,12 @@ export const SMSIntegrationPageDesktop: React.FC<SMSGatewayViewProps> = (props) 
       label: 'Actions',
       align: 'center',
       render: (_val, row) => (
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-          <button
-            type="button"
-            title={`Edit ${row.connection_name}`}
-            aria-label={`Edit ${row.connection_name}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              openEditAccount(row);
-            }}
-            style={iconActionBtnStyle}
-          >
-            <EditIcon width={14} height={14} />
-          </button>
-          <button
-            type="button"
-            title={`Delete ${row.connection_name}`}
-            aria-label={`Delete ${row.connection_name}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              setDeleteTarget({ kind: 'account', id: row.id, label: row.connection_name });
-            }}
-            style={deleteIconBtnStyle}
-          >
-            <DeleteIcon width={14} height={14} />
-          </button>
-        </div>
+        <TableRowActions
+          onEdit={() => openEditAccount(row)}
+          onDelete={() => setDeleteTarget({ kind: 'account', id: row.id, label: row.connection_name })}
+          editTitle={`Edit ${row.connection_name}`}
+          deleteTitle={`Delete ${row.connection_name}`}
+        />
       ),
     },
   ];
@@ -204,32 +183,12 @@ export const SMSIntegrationPageDesktop: React.FC<SMSGatewayViewProps> = (props) 
       label: 'Actions',
       align: 'center',
       render: (_val, row) => (
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-          <button
-            type="button"
-            title={`Edit ${row.name}`}
-            aria-label={`Edit ${row.name}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              openEditTemplate(row);
-            }}
-            style={iconActionBtnStyle}
-          >
-            <EditIcon width={14} height={14} />
-          </button>
-          <button
-            type="button"
-            title={`Delete ${row.name}`}
-            aria-label={`Delete ${row.name}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              setDeleteTarget({ kind: 'template', id: row.id, label: row.name });
-            }}
-            style={deleteIconBtnStyle}
-          >
-            <DeleteIcon width={14} height={14} />
-          </button>
-        </div>
+        <TableRowActions
+          onEdit={() => openEditTemplate(row)}
+          onDelete={() => setDeleteTarget({ kind: 'template', id: row.id, label: row.name })}
+          editTitle={`Edit ${row.name}`}
+          deleteTitle={`Delete ${row.name}`}
+        />
       ),
     },
   ];

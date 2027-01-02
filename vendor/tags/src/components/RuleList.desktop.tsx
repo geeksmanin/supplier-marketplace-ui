@@ -1,5 +1,5 @@
 import React from 'react';
-import { DataTable, Column, Button, FileTextIcon, EditIcon, DeleteIcon, ToolbarOverflowMenu } from '@geeksman/core-ui';
+import { DataTable, Column, Button, FileTextIcon, TableRowActions, ToolbarOverflowMenu } from '@geeksman/core-ui';
 import { RuleDefinition } from '../types/rule';
 
 interface RuleListDesktopProps {
@@ -198,95 +198,20 @@ export const RuleListDesktop: React.FC<RuleListDesktopProps> = ({
       label: 'Operations',
       align: 'right',
       render: (_, rule) => (
-        <div style={{ display: 'flex', gap: '6px', justifyContent: 'flex-end', alignItems: 'center' }} onClick={(e) => e.stopPropagation()}>
-          <button
-            type="button"
-            onClick={() => onViewLogs(rule.id)}
-            title="View Execution Logs"
-            style={{
-              padding: '6px',
-              backgroundColor: '#f8fafc',
-              border: '1px solid #e2e8f0',
-              borderRadius: '6px',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#475569',
-              transition: 'all 0.15s ease',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = '#475569';
-              e.currentTarget.style.color = '#ffffff';
-              e.currentTarget.style.borderColor = '#475569';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = '#f8fafc';
-              e.currentTarget.style.color = '#475569';
-              e.currentTarget.style.borderColor = '#e2e8f0';
-            }}
-          >
-            <FileTextIcon size={14} />
-          </button>
-          <button
-            type="button"
-            onClick={() => rule.id && onEditClick(rule.id)}
-            title="Edit Rule"
-            style={{
-              padding: '6px',
-              backgroundColor: '#eff6ff',
-              border: '1px solid #bfdbfe',
-              borderRadius: '6px',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#2563eb',
-              transition: 'all 0.15s ease',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = '#2563eb';
-              e.currentTarget.style.color = '#ffffff';
-              e.currentTarget.style.borderColor = '#2563eb';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = '#eff6ff';
-              e.currentTarget.style.color = '#2563eb';
-              e.currentTarget.style.borderColor = '#bfdbfe';
-            }}
-          >
-            <EditIcon size={14} />
-          </button>
-          <button
-            type="button"
-            onClick={() => onDeleteClick(rule)}
-            title="Delete Rule"
-            style={{
-              padding: '6px',
-              backgroundColor: '#fef2f2',
-              border: '1px solid #fecaca',
-              borderRadius: '6px',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#dc2626',
-              transition: 'all 0.15s ease',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = '#dc2626';
-              e.currentTarget.style.color = '#ffffff';
-              e.currentTarget.style.borderColor = '#dc2626';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = '#fef2f2';
-              e.currentTarget.style.color = '#dc2626';
-              e.currentTarget.style.borderColor = '#fecaca';
-            }}
-          >
-            <DeleteIcon size={14} />
-          </button>
-        </div>
+        <TableRowActions
+          onEdit={() => rule.id && onEditClick(rule.id)}
+          onDelete={() => onDeleteClick(rule)}
+          editTitle="Edit Rule"
+          deleteTitle="Delete Rule"
+          extraItems={[
+            {
+              key: 'logs',
+              label: 'View Execution Logs',
+              icon: <FileTextIcon size={14} />,
+              onClick: () => onViewLogs(rule.id),
+            },
+          ]}
+        />
       ),
     },
   ];

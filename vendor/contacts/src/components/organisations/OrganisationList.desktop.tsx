@@ -3,11 +3,11 @@ import { styles } from './OrganisationList.desktop.styles';
 import type { OrganisationListProps } from './OrganisationList.types';
 import { Organisation360Skeleton } from './Organisation360Skeleton';
 import { Organisation360Workspace } from './Organisation360Workspace';
-import { DataTable, ToolbarOverflowMenu, WhatsAppIcon } from '@geeksman/core-ui';
+import { DataTable, TableRowActions, ToolbarOverflowMenu, WhatsAppIcon } from '@geeksman/core-ui';
 import { OrganisationListDrawers } from './OrganisationListDrawers';
 import { AutoLinkByPhoneModal } from '../contacts/AutoLinkByPhoneModal';
 import { MaxxSyncButton } from '../MaxxSyncButton';
-import { Plus, Eye, Edit2, Trash2, Phone, Upload, PhoneCall, Filter } from 'lucide-react';
+import { Plus, Phone, Upload, PhoneCall, Filter } from 'lucide-react';
 
 export const OrganisationListDesktop: React.FC<OrganisationListProps> = (props) => {
   const {
@@ -151,18 +151,15 @@ export const OrganisationListDesktop: React.FC<OrganisationListProps> = (props) 
       key: 'action',
       label: 'Actions',
       align: 'right' as const,
-      render: (_val: any, org: any) => (
-        <div style={styles.tableRowActions} onClick={(e) => e.stopPropagation()}>
-          <button onClick={() => handleSelectOrg(org)} style={styles.iconBtn} title="View Details">
-            <Eye size={16} />
-          </button>
-          <button onClick={() => handleOpenEditOrg(org)} style={styles.iconBtn} title="Edit Account">
-            <Edit2 size={16} />
-          </button>
-          <button onClick={() => handleDeleteOrg(org.id)} style={styles.deleteIconBtn} title="Delete Organisation">
-            <Trash2 size={16} />
-          </button>
-        </div>
+      render: (_val: unknown, org: Parameters<typeof handleSelectOrg>[0]) => (
+        <TableRowActions
+          onView={() => handleSelectOrg(org)}
+          onEdit={() => handleOpenEditOrg(org)}
+          onDelete={() => handleDeleteOrg(org.id)}
+          viewTitle="View Details"
+          editTitle="Edit Account"
+          deleteTitle="Delete Organisation"
+        />
       )
     }
   ];

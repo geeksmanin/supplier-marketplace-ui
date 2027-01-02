@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, DataTable, Column, ConfirmModal, EditIcon, DeleteIcon } from '@geeksman/core-ui';
+import { Button, DataTable, Column, ConfirmModal, TableRowActions } from '@geeksman/core-ui';
 import type { GroupItem, GroupListProps } from './GroupList.types';
 export type { GroupItem, GroupListProps } from './GroupList.types';
 
@@ -47,37 +47,14 @@ export const GroupListDesktop: React.FC<GroupListProps> = ({
       key: 'action',
       label: 'Actions',
       align: 'center',
-      width: '180px',
+      width: '80px',
       render: (_, grp) => (
-        <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', alignItems: 'center' }}>
-          <button 
-            style={{ border: 'none', background: 'none', cursor: 'pointer', padding: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2563eb' }} 
-            onClick={() => handleOpenEdit(grp)}
-            title="Edit Group"
-          >
-            <EditIcon size={16} strokeWidth={2.5} />
-          </button>
-          <button 
-            style={{ 
-              border: 'none', 
-              backgroundColor: '#fef2f2', 
-              cursor: 'pointer', 
-              padding: '6px', 
-              borderRadius: '8px', 
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'center', 
-              color: '#ef4444',
-              transition: 'all 0.15s ease'
-            }} 
-            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#fee2e2'}
-            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#fef2f2'}
-            onClick={() => handleDelete(grp.id)}
-            title="Delete Group"
-          >
-            <DeleteIcon size={16} strokeWidth={2.5} />
-          </button>
-        </div>
+        <TableRowActions
+          onEdit={() => handleOpenEdit(grp)}
+          onDelete={() => handleDelete(grp.id)}
+          editTitle="Edit Group"
+          deleteTitle="Delete Group"
+        />
       )
     }
   ];
