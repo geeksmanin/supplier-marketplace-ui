@@ -207,6 +207,7 @@ export const OrganisationListDesktop: React.FC<OrganisationListProps> = (props) 
                       {
                         key: 'missing-primary',
                         label: 'Missing Primary',
+                        description: 'Show organisations with linked contacts but no active Primary Contact set',
                         icon: <Filter size={15} />,
                         active: columnFilters.missing_primary === 'true',
                         testId: 'btn-filter-missing-primary',
@@ -220,6 +221,7 @@ export const OrganisationListDesktop: React.FC<OrganisationListProps> = (props) 
                       {
                         key: 'link-by-mobile',
                         label: 'Link by Mobile',
+                        description: 'Search by mobile number to auto-link organisation & contact',
                         icon: <PhoneCall size={15} color="#0284c7" />,
                         testId: 'btn-link-by-mobile',
                         title: 'Search by mobile number and auto-link organisation & contact',

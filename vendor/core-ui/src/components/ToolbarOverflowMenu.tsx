@@ -4,6 +4,7 @@ import { MoreVerticalIcon } from '../icons';
 export interface ToolbarOverflowMenuItem {
   key: string;
   label: string;
+  description?: string;
   icon?: React.ReactNode;
   onClick: () => void;
   active?: boolean;
@@ -140,7 +141,8 @@ export const ToolbarOverflowMenu: React.FC<ToolbarOverflowMenuProps> = ({
             position: 'absolute',
             top: 'calc(100% + 6px)',
             right: 0,
-            minWidth: '210px',
+            minWidth: '240px',
+            maxWidth: '300px',
             backgroundColor: '#ffffff',
             border: '1px solid #e2e8f0',
             borderRadius: '10px',
@@ -192,9 +194,24 @@ export const ToolbarOverflowMenu: React.FC<ToolbarOverflowMenuProps> = ({
                   whiteSpace: 'nowrap',
                 }}
               >
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                  {item.icon}
-                  <span>{item.label}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'flex-start', gap: '8px', textAlign: 'left' }}>
+                  {item.icon && <span style={{ marginTop: '2px', flexShrink: 0 }}>{item.icon}</span>}
+                  <span style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                    <span>{item.label}</span>
+                    {item.description && (
+                      <span
+                        style={{
+                          fontSize: '0.72rem',
+                          fontWeight: 400,
+                          color: isActive ? '#92400e' : '#64748b',
+                          whiteSpace: 'normal',
+                          lineHeight: 1.3,
+                        }}
+                      >
+                        {item.description}
+                      </span>
+                    )}
+                  </span>
                 </span>
                 {(item.badge || isActive) && (
                   <span
