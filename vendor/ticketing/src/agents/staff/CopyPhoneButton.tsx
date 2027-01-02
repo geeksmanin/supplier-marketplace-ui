@@ -43,4 +43,3 @@ export const CopyPhoneButton: React.FC<CopyPhoneButtonProps> = ({ phone, testId 
     </button>
   );
 };
-
