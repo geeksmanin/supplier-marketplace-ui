@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, DataTable, DataListMobile, useMediaQuery, Column, Select, ImportWizard } from '@geeksman/core-ui';
+import { Button, DataTable, DataListMobile, useMediaQuery, Column, Select, ImportWizard, ToolbarOverflowMenu } from '@geeksman/core-ui';
 import { useSupplierProductList, type SupplierProduct as Product } from '../hooks/useSupplierProductList';
 
 // ─── Main Component ───────────────────────────────────────────────────────────
@@ -271,8 +271,17 @@ export function SupplierProductList() {
           </div>
         }
         actionButton={
-          <div style={{ display: 'flex', gap: '8px' }}>
-            <Button onClick={() => setIsImportOpen(true)} variant="secondary">Import</Button>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+            <ToolbarOverflowMenu
+              items={[
+                {
+                  key: 'import',
+                  label: 'Import',
+                  testId: 'btn-import-supplier-products',
+                  onClick: () => setIsImportOpen(true),
+                },
+              ]}
+            />
             <Button onClick={openCreate} variant="primary">+ Create Supplier Product</Button>
           </div>
         }
