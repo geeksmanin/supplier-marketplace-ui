@@ -1,5 +1,5 @@
 import React from 'react';
-import { Column, DeleteIcon } from '@geeksman/core-ui';
+import { Column, TableRowActions } from '@geeksman/core-ui';
 import {
   WhatsAppTemplate,
   WhatsAppContact,
@@ -79,37 +79,32 @@ export const getMetaTemplateColumns = ({
     key: 'actions',
     label: 'Actions',
     align: 'center' as const,
-    width: '140px',
+    width: '80px',
     render: (_, row) => (
-      <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', justifyContent: 'center' }} onClick={(e) => e.stopPropagation()}>
-        <button
-          type="button"
-          onClick={() => {
-            setTestPayload((prev) => ({
-              ...prev,
-              message_type: 'TEMPLATE',
-              template_name: row.name,
-              account_id: row.account_id || prev.account_id,
-            }));
-            setIsTestModalOpen(true);
-          }}
-          title="Test Send Template"
-          style={metaStyles.testSendBtn}
-        >
-          <span>🚀</span> Test Send
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setTemplateToDelete({ name: row.name, accountId: row.account_id });
-            setIsDeleteConfirmOpen(true);
-          }}
-          title="Delete Template"
-          style={metaStyles.deleteIconBtn}
-        >
-          <DeleteIcon width={15} height={15} />
-        </button>
-      </div>
+      <TableRowActions
+        onDelete={() => {
+          setTemplateToDelete({ name: row.name, accountId: row.account_id });
+          setIsDeleteConfirmOpen(true);
+        }}
+        deleteTitle="Delete Template"
+        extraItems={[
+          {
+            key: 'test-send',
+            label: 'Test Send',
+            icon: <span>🚀</span>,
+            title: 'Test Send Template',
+            onClick: () => {
+              setTestPayload((prev) => ({
+                ...prev,
+                message_type: 'TEMPLATE',
+                template_name: row.name,
+                account_id: row.account_id || prev.account_id,
+              }));
+              setIsTestModalOpen(true);
+            },
+          },
+        ]}
+      />
     ),
   },
 ];

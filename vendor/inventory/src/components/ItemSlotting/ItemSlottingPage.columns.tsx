@@ -1,6 +1,6 @@
 import React from 'react';
-import { Column } from '@geeksman/core-ui';
-import { MapPin, Star, Edit2, Trash2 } from 'lucide-react';
+import { Column, TableRowActions } from '@geeksman/core-ui';
+import { MapPin, Star } from 'lucide-react';
 import { ItemSlottingRecord } from '../../hooks/useItemSlotting';
 
 export const getItemSlottingColumns = (ctx: {
@@ -171,69 +171,15 @@ export const getItemSlottingColumns = (ctx: {
     {
       key: 'actions',
       label: 'Actions',
-      width: '90px',
+      width: '80px',
       align: 'center',
       render: (_, record) => (
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onEditRow(record);
-            }}
-            title="Edit room allotment"
-            style={{
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              padding: '4px 6px',
-              color: '#0284c7',
-              borderRadius: 6,
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              transition: 'background-color 0.15s',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = '#e0f2fe';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = 'transparent';
-            }}
-          >
-            <Edit2 size={15} />
-          </button>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setDeleteTarget(record);
-            }}
-            title="Remove room assignment"
-            style={{
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              padding: '4px 6px',
-              color: '#94a3b8',
-              borderRadius: 6,
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              transition: 'color 0.15s, background-color 0.15s',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = '#ef4444';
-              e.currentTarget.style.backgroundColor = '#fee2e2';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = '#94a3b8';
-              e.currentTarget.style.backgroundColor = 'transparent';
-            }}
-          >
-            <Trash2 size={15} />
-          </button>
-        </div>
+        <TableRowActions
+          onEdit={() => onEditRow(record)}
+          onDelete={() => setDeleteTarget(record)}
+          editTitle="Edit room allotment"
+          deleteTitle="Remove room assignment"
+        />
       ),
     },
   ];

@@ -1,6 +1,6 @@
 import React from 'react';
 import type { VariantItem } from './VariantList.types';
-import { DataTable, Column, Button, ViewIcon, EditIcon, DeleteIcon } from '@geeksman/core-ui';
+import { DataTable, Column, Button, TableRowActions } from '@geeksman/core-ui';
 import { MaxxSyncButton } from '../MaxxSyncButton';
 import { ProductAvatarThumb } from '../ProductAvatarThumb';
 
@@ -236,60 +236,16 @@ export const VariantListDesktop: React.FC<VariantListDesktopProps> = ({
       key: 'action',
       label: 'Actions',
       align: 'center',
-      width: '140px',
+      width: '80px',
       render: (_, variant) => (
-        <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', alignItems: 'center' }}>
-          <button
-            style={{
-              border: 'none',
-              background: 'none',
-              cursor: 'pointer',
-              padding: '4px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#10b981',
-            }}
-            onClick={() => onNavigate?.(`/variants/${variant.id}${window.location.search}`)}
-            title="View Variant"
-          >
-            <ViewIcon size={18} strokeWidth={2.2} />
-          </button>
-
-          <button
-            style={{
-              border: 'none',
-              background: 'none',
-              cursor: 'pointer',
-              padding: '4px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#2563eb',
-            }}
-            onClick={() => onNavigate?.(`/variants/${variant.id}/edit${window.location.search}`)}
-            title="Edit Variant"
-          >
-            <EditIcon size={16} strokeWidth={2.2} />
-          </button>
-
-          <button
-            style={{
-              border: 'none',
-              background: 'none',
-              cursor: 'pointer',
-              padding: '4px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#ef4444',
-            }}
-            onClick={() => onDeleteVariant(variant.id)}
-            title="Delete Variant"
-          >
-            <DeleteIcon size={16} strokeWidth={2.2} />
-          </button>
-        </div>
+        <TableRowActions
+          onView={() => onNavigate?.(`/variants/${variant.id}${window.location.search}`)}
+          onEdit={() => onNavigate?.(`/variants/${variant.id}/edit${window.location.search}`)}
+          onDelete={() => onDeleteVariant(variant.id)}
+          viewTitle="View Variant"
+          editTitle="Edit Variant"
+          deleteTitle="Delete Variant"
+        />
       ),
     },
   ];

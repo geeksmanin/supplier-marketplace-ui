@@ -1,4 +1,5 @@
 import React from 'react';
+import { TableRowActions } from '@geeksman/core-ui';
 import type { LocationType, LocationTypeRole } from '../hooks/useLocationTypes';
 
 interface RoleMeta {
@@ -107,18 +108,21 @@ export const getLocationTypeColumns = (
     key: 'action',
     label: 'Actions',
     align: 'center' as const,
-    render: (_: any, row: LocationType) => (
-      <div style={{ display: 'flex', gap: '6px', justifyContent: 'center' }}>
-        <button type="button" onClick={() => onOpenCreate(row.id)} title="Add Child Sub-Type" style={{ padding: '4px 8px', fontSize: '0.75rem', fontWeight: 600, borderRadius: '6px', border: '1px solid #bfdbfe', backgroundColor: '#eff6ff', color: '#007AFF', cursor: 'pointer' }}>
-          + Sub-Type
-        </button>
-        <button type="button" onClick={() => onOpenEdit(row)} title="Edit" style={{ padding: '4px 8px', fontSize: '0.75rem', borderRadius: '6px', border: '1px solid #e2e8f0', backgroundColor: '#ffffff', color: '#475569', cursor: 'pointer' }}>
-          Edit
-        </button>
-        <button type="button" onClick={() => onDelete(row.id)} title="Delete" style={{ padding: '4px 8px', fontSize: '0.75rem', borderRadius: '6px', border: '1px solid #fecaca', backgroundColor: '#fff', color: '#dc2626', cursor: 'pointer' }}>
-          Delete
-        </button>
-      </div>
+    render: (_: unknown, row: LocationType) => (
+      <TableRowActions
+        onEdit={() => onOpenEdit(row)}
+        onDelete={() => onDelete(row.id)}
+        editTitle="Edit"
+        deleteTitle="Delete"
+        extraItems={[
+          {
+            key: 'add-sub-type',
+            label: '+ Sub-Type',
+            title: 'Add Child Sub-Type',
+            onClick: () => onOpenCreate(row.id),
+          },
+        ]}
+      />
     ),
   },
 ];

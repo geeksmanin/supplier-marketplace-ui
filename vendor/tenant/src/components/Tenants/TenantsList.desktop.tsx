@@ -215,23 +215,6 @@ export const TenantsListDesktop: React.FC<TenantsListDesktopProps> = ({
           >
             <button
               type="button"
-              title="Tenant Settings"
-              onClick={() => onOpenSettings(tenant)}
-              style={{
-                background: 'none',
-                border: '1px solid #e2e8f0',
-                borderRadius: '6px',
-                padding: '0.3rem 0.45rem',
-                cursor: 'pointer',
-                color: '#334155',
-                display: 'inline-flex',
-                alignItems: 'center',
-              }}
-            >
-              <Settings size={14} />
-            </button>
-            <button
-              type="button"
               className="kebab-btn"
               aria-label={`More actions for ${tenant.name}`}
               onClick={() => setOpenMenuId(isMenuOpen ? null : tenant.id)}

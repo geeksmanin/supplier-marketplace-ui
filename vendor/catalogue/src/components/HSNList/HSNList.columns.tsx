@@ -1,5 +1,5 @@
 import React from 'react';
-import { Column } from '@geeksman/core-ui';
+import { Column, TableRowActions } from '@geeksman/core-ui';
 import { BookmarkPlus, BookmarkCheck, Plus } from 'lucide-react';
 import type { HSNItem, HSNReferenceItem, ChapterSummary } from './HSNList.types';
 
@@ -243,38 +243,14 @@ export const getHSNColumns = (ctx: any) => {
       key: 'action',
       label: 'Actions',
       align: 'center',
-      width: '110px',
+      width: '80px',
       render: (_, hsn) => (
-        <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center', alignItems: 'center' }}>
-          <button
-            type="button"
-            style={{
-              border: 'none',
-              background: 'none',
-              cursor: 'pointer',
-              padding: '4px',
-              color: '#2563eb',
-            }}
-            onClick={() => handleOpenEdit(hsn)}
-            title="Edit HSN"
-          >
-            Edit
-          </button>
-          <button
-            type="button"
-            style={{
-              border: 'none',
-              background: 'none',
-              cursor: 'pointer',
-              padding: '4px',
-              color: '#ef4444',
-            }}
-            onClick={() => handleDelete(hsn.id)}
-            title="Delete HSN"
-          >
-            Delete
-          </button>
-        </div>
+        <TableRowActions
+          onEdit={() => handleOpenEdit(hsn)}
+          onDelete={() => handleDelete(hsn.id)}
+          editTitle="Edit HSN"
+          deleteTitle="Delete HSN"
+        />
       ),
     },
   ];

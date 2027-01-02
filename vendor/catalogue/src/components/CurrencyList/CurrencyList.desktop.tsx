@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, DataTable, Column, ConfirmModal, DeleteIcon, EditIcon } from '@geeksman/core-ui';
+import { Button, DataTable, Column, ConfirmModal, TableRowActions } from '@geeksman/core-ui';
 import { useCurrencyList, type CurrencyItem } from '../../hooks/useCurrencyList';
 
 type CurrencyListDesktopProps = ReturnType<typeof useCurrencyList> & { searchParams?: URLSearchParams; setSearchParams?: unknown };
@@ -82,44 +82,25 @@ export const CurrencyListDesktop: React.FC<CurrencyListDesktopProps> = ({
       key: 'action',
       label: 'Actions',
       align: 'center',
-      width: '260px',
+      width: '80px',
       render: (_, curr) => (
-        <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', alignItems: 'center' }}>
-          {!curr.is_base && (
-            <Button variant="ghost" style={{ padding: '0.2rem 0.5rem', fontSize: '0.8rem', color: 'var(--color-success)' }} onClick={() => handleSetBase(curr.id)}>
-              Set Base
-            </Button>
-          )}
-          <button 
-            style={{ border: 'none', background: 'none', cursor: 'pointer', padding: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)' }} 
-            onClick={() => handleOpenEdit(curr)}
-            title="Edit Currency"
-          >
-            <EditIcon width="16" height="16" strokeWidth="2.5" />
-          </button>
-          {!curr.is_base && (
-            <button 
-              style={{ 
-                border: 'none', 
-                backgroundColor: 'var(--color-danger-bg)', 
-                cursor: 'pointer', 
-                padding: '6px', 
-                borderRadius: '8px', 
-                display: 'flex', 
-                alignItems: 'center', 
-                justifyContent: 'center', 
-                color: 'var(--color-danger)',
-                transition: 'all 0.15s ease'
-              }} 
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--color-danger-bg)'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--color-danger-bg)'}
-              onClick={() => handleDelete(curr.id)}
-              title="Delete Currency"
-            >
-              <DeleteIcon width="16" height="16" strokeWidth="2.5" />
-            </button>
-          )}
-        </div>
+        <TableRowActions
+          onEdit={() => handleOpenEdit(curr)}
+          onDelete={!curr.is_base ? () => handleDelete(curr.id) : undefined}
+          editTitle="Edit Currency"
+          deleteTitle="Delete Currency"
+          extraItems={
+            !curr.is_base
+              ? [
+                  {
+                    key: 'set-base',
+                    label: 'Set Base',
+                    onClick: () => handleSetBase(curr.id),
+                  },
+                ]
+              : []
+          }
+        />
       )
     }
   ];

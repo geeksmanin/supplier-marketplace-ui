@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, DataTable, Column, ConfirmModal, EditIcon, DeleteIcon } from '@geeksman/core-ui';
+import { Button, DataTable, Column, ConfirmModal, TableRowActions } from '@geeksman/core-ui';
 import type { BrandItem, BrandListProps } from './BrandList.types';
 export type { BrandItem, BrandListProps } from './BrandList.types';
 
@@ -53,47 +53,14 @@ export const BrandListDesktop: React.FC<BrandListProps> = ({
       key: 'action',
       label: 'Actions',
       align: 'center',
-      width: '120px',
+      width: '80px',
       render: (_, brand) => (
-        <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', alignItems: 'center' }}>
-          <button 
-            style={{ 
-              border: 'none', 
-              background: 'none', 
-              cursor: 'pointer', 
-              padding: '4px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#2563eb',
-              transition: 'color 0.15s ease'
-            }} 
-            onClick={() => handleOpenEdit(brand)}
-            title="Edit Brand"
-          >
-            <EditIcon size={16} strokeWidth={2.5} />
-          </button>
-          <button 
-            style={{ 
-              border: 'none', 
-              backgroundColor: '#fef2f2', 
-              cursor: 'pointer', 
-              padding: '6px',
-              borderRadius: '8px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#ef4444',
-              transition: 'all 0.15s ease'
-            }} 
-            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#fee2e2'}
-            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#fef2f2'}
-            onClick={() => handleDelete(brand.id)}
-            title="Delete Brand"
-          >
-            <DeleteIcon size={16} strokeWidth={2.5} />
-          </button>
-        </div>
+        <TableRowActions
+          onEdit={() => handleOpenEdit(brand)}
+          onDelete={() => handleDelete(brand.id)}
+          editTitle="Edit Brand"
+          deleteTitle="Delete Brand"
+        />
       )
     }
   ];

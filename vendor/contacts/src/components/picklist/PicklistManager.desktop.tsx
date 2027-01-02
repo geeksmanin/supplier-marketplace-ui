@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Button, DataTable, ViewIcon, EditIcon, DeleteIcon } from '@geeksman/core-ui';
+import { Button, DataTable, TableRowActions } from '@geeksman/core-ui';
 import type { MasterItem, PicklistManagerProps } from './PicklistManager.types';
 import { PicklistManagerFormModal } from './PicklistManagerFormModal';
 
@@ -93,102 +93,17 @@ export const PicklistManagerDesktop: React.FC<PicklistManagerProps> = ({
     {
       key: 'action',
       label: 'Actions',
-      width: '120px',
-      render: (_: any, row: MasterItem) => (
-        <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
-          {handleOpenView && (
-            <button
-              type="button"
-              onClick={() => handleOpenView(row)}
-              style={{
-                backgroundColor: '#f8fafc',
-                border: '1px solid #e2e8f0',
-                cursor: 'pointer',
-                color: '#64748b',
-                padding: '0.35rem',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                borderRadius: '8px',
-                transition: 'all 0.15s ease',
-                boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.backgroundColor = '#f1f5f9';
-                e.currentTarget.style.color = '#0f172a';
-                e.currentTarget.style.borderColor = '#cbd5e1';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.backgroundColor = '#f8fafc';
-                e.currentTarget.style.color = '#64748b';
-                e.currentTarget.style.borderColor = '#e2e8f0';
-              }}
-              title="View Details"
-            >
-              <ViewIcon width="14" height="14" />
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => handleOpenEdit(row)}
-            style={{
-              backgroundColor: '#f5f3ff',
-              border: '1px solid #ddd6fe',
-              cursor: 'pointer',
-              color: '#7c3aed',
-              padding: '0.35rem',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: '8px',
-              transition: 'all 0.15s ease',
-              boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.backgroundColor = '#7c3aed';
-              e.currentTarget.style.color = '#ffffff';
-              e.currentTarget.style.borderColor = '#7c3aed';
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.backgroundColor = '#f5f3ff';
-              e.currentTarget.style.color = '#7c3aed';
-              e.currentTarget.style.borderColor = '#ddd6fe';
-            }}
-            title="Edit"
-          >
-            <EditIcon width="14" height="14" />
-          </button>
-          <button
-            type="button"
-            onClick={() => handleDelete(row.id)}
-            style={{
-              backgroundColor: '#fef2f2',
-              border: '1px solid #fecaca',
-              cursor: 'pointer',
-              color: '#ef4444',
-              padding: '0.35rem',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: '8px',
-              transition: 'all 0.15s ease',
-              boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.backgroundColor = '#ef4444';
-              e.currentTarget.style.color = '#ffffff';
-              e.currentTarget.style.borderColor = '#ef4444';
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.backgroundColor = '#fef2f2';
-              e.currentTarget.style.color = '#ef4444';
-              e.currentTarget.style.borderColor = '#fecaca';
-            }}
-            title="Delete"
-          >
-            <DeleteIcon width="14" height="14" />
-          </button>
-        </div>
+      width: '80px',
+      align: 'center' as const,
+      render: (_: unknown, row: MasterItem) => (
+        <TableRowActions
+          onView={handleOpenView ? () => handleOpenView(row) : undefined}
+          onEdit={() => handleOpenEdit(row)}
+          onDelete={() => handleDelete(row.id)}
+          viewTitle="View Details"
+          editTitle="Edit"
+          deleteTitle="Delete"
+        />
       )
     }
   ];

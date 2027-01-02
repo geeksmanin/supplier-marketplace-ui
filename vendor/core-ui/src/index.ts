@@ -136,7 +136,7 @@ export { SearchableEntitySelect, normalizeSearchToken } from './components/Searc
 export type { SearchableEntitySelectProps } from './components/SearchableEntitySelect';
 export * from './icons';
 export { TableRowActions } from './components/TableRowActions';
-export type { TableRowActionsProps } from './components/TableRowActions';
+export type { TableRowActionsProps, TableRowActionItem } from './components/TableRowActions';
 export { ConfirmModal } from './components/ConfirmModal';
 export { DocumentPreviewModal } from './components/DocumentPreviewModal';
 export type { DocumentPreviewModalProps } from './components/DocumentPreviewModal';
