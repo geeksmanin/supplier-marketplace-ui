@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, DataTable, Input, Select } from '@geeksman/core-ui';
+import { Button, DataTable, Input, Select, ToolbarOverflowMenu } from '@geeksman/core-ui';
 import { LeadsProps, Lead } from './LeadPipeline';
 import { Download } from 'lucide-react';
 
@@ -225,11 +225,18 @@ export const LeadsDesktop: React.FC<LeadsProps> = ({
           setCurrentPage={setCurrentPage}
           totalItems={leadsWithPriority.length}
           actionButton={
-            <div style={{ display: 'flex', gap: '0.75rem' }}>
-              <Button onClick={() => setShowExportModal(true)} variant="secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem' }}>
-                <Download size={16} />
-                Export
-              </Button>
+            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+              <ToolbarOverflowMenu
+                items={[
+                  {
+                    key: 'export',
+                    label: 'Export',
+                    icon: <Download size={15} />,
+                    testId: 'btn-export-leads',
+                    onClick: () => setShowExportModal(true),
+                  },
+                ]}
+              />
               <Button onClick={() => navigate('/sales-leads/new')} variant="primary">
                 + Create Lead
               </Button>

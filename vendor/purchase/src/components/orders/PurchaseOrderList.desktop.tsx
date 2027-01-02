@@ -1,5 +1,5 @@
 import React from 'react';
-import { DataTable, Button } from '@geeksman/core-ui';
+import { DataTable, Button, ToolbarOverflowMenu } from '@geeksman/core-ui';
 import { Plus, Upload, ExternalLink } from 'lucide-react';
 import { DirectReceiveModal } from '../DirectReceiveModal';
 import { PurchaseOrderRowActions } from './PurchaseOrderRowActions';
@@ -189,32 +189,19 @@ export const PurchaseOrderListDesktop: React.FC<PurchaseOrderListViewProps> = ({
         onRowClick={(row) => onNavigate(`/purchase-orders/${row.id}${window.location.search}`)}
         actionButton={
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <button
-              type="button"
-              onClick={() => isMaxxEnabled && onNavigate('/purchase-orders/import')}
-              disabled={!isMaxxEnabled}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                backgroundColor: !isMaxxEnabled ? '#f1f5f9' : '#ffffff',
-                border: '1px solid #cbd5e1',
-                color: !isMaxxEnabled ? '#94a3b8' : '#1e40af',
-                padding: '0.5rem 0.95rem',
-                borderRadius: '8px',
-                fontSize: '0.85rem',
-                fontWeight: 600,
-                cursor: !isMaxxEnabled ? 'not-allowed' : 'pointer',
-                opacity: !isMaxxEnabled ? 0.65 : 1,
-                whiteSpace: 'nowrap',
-                transition: 'all 0.2s',
-                boxShadow: !isMaxxEnabled ? 'none' : '0 1px 2px rgba(0,0,0,0.05)',
-              }}
-              title={!isMaxxEnabled ? 'MaxxERP integration is not enabled' : 'Import Purchase Orders from MaxxERP'}
-            >
-              <Upload size={16} color={!isMaxxEnabled ? '#94a3b8' : '#2563eb'} />
-              <span>Import Maxx Purchase Order</span>
-            </button>
+            <ToolbarOverflowMenu
+              items={[
+                {
+                  key: 'import-maxx-po',
+                  label: 'Import Maxx Purchase Order',
+                  icon: <Upload size={15} />,
+                  hidden: !isMaxxEnabled,
+                  testId: 'btn-import-maxx-po',
+                  title: 'Import Purchase Orders from MaxxERP',
+                  onClick: () => onNavigate('/purchase-orders/import'),
+                },
+              ]}
+            />
             <Button onClick={onOpenCreateModal} variant="primary" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', whiteSpace: 'nowrap' }}>
               <Plus size={16} /> Create Purchase Order
             </Button>
