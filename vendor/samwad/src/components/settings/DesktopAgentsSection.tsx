@@ -1,6 +1,7 @@
 import React from 'react';
 import { Bot, Check } from 'lucide-react';
 import { AvailableAgentMeta } from '../../agents/registry';
+import { AgentAvatar } from '../AgentAvatar';
 
 export interface DesktopAgentsSectionProps {
   tenantCode?: string;
@@ -103,7 +104,7 @@ export const DesktopAgentsSection: React.FC<DesktopAgentsSectionProps> = ({
                     border: isChecked ? '1px solid var(--brand-border-subtle, rgb(167, 243, 208))' : '1px solid var(--border-subtle, rgb(226, 232, 240))',
                   }}
                 >
-                  {ag.avatarIcon}
+                  <AgentAvatar size={28} icon={ag.avatarIcon} isVerified={false} />
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>

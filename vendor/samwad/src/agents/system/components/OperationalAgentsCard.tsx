@@ -1,7 +1,7 @@
 import React from 'react';
 import { Layers } from 'lucide-react';
 import { AvailableAgentMeta } from '../../registry';
-import { SamvadAssistantAvatar } from '../../../components/SamvadAssistantAvatar';
+import { AgentAvatar } from '../../../components/AgentAvatar';
 
 interface OperationalAgentsCardProps {
   agentsList: AvailableAgentMeta[];
@@ -21,12 +21,12 @@ export const OperationalAgentsCard: React.FC<OperationalAgentsCardProps> = ({
           gap: 7,
           fontSize: '0.82rem',
           fontWeight: 700,
-          color: '#1E293B',
+          color: 'var(--text-primary)',
           marginBottom: 10,
           textTransform: 'uppercase',
         }}
       >
-        <Layers size={16} color="#008069" />
+        <Layers size={16} color="var(--color-primary)" />
         <span>Operational Assistants in Workspace</span>
       </div>
 
@@ -40,21 +40,17 @@ export const OperationalAgentsCard: React.FC<OperationalAgentsCardProps> = ({
               justifyContent: 'space-between',
               padding: '8px 10px',
               borderRadius: 8,
-              backgroundColor: '#F8FAFC',
-              border: '1px solid #E2E8F0',
+              backgroundColor: 'var(--bg-primary)',
+              border: '1px solid var(--border-color)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              {ag.id === 'agent-system' || ag.avatarIcon === 'samwad-assistant' ? (
-                <SamvadAssistantAvatar size={22} />
-              ) : (
-                <span style={{ fontSize: '1.1rem' }}>{ag.avatarIcon || '🤖'}</span>
-              )}
+              <AgentAvatar size={26} icon={ag.avatarIcon} isVerified={false} />
               <div>
-                <div style={{ fontSize: '0.82rem', fontWeight: 650, color: '#1E293B' }}>
+                <div style={{ fontSize: '0.82rem', fontWeight: 650, color: 'var(--text-primary)' }}>
                   {ag.name}
                 </div>
-                <div style={{ fontSize: '0.7rem', color: '#64748B' }}>
+                <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
                   {ag.description}
                 </div>
               </div>
@@ -69,8 +65,8 @@ export const OperationalAgentsCard: React.FC<OperationalAgentsCardProps> = ({
                 border: 'none',
                 fontSize: '0.72rem',
                 fontWeight: 700,
-                backgroundColor: ag.isEnabled ? '#E8F5E9' : '#F1F5F9',
-                color: ag.isEnabled ? '#008069' : '#64748B',
+                backgroundColor: ag.isEnabled ? 'var(--bg-success-subtle)' : 'var(--bg-muted)',
+                color: ag.isEnabled ? 'var(--color-primary)' : 'var(--text-secondary)',
                 cursor: 'pointer',
               }}
             >

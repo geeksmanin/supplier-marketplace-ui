@@ -13,7 +13,9 @@ import {
   CheckCircle2,
   Tag,
   Briefcase,
+  UserPlus,
 } from 'lucide-react';
+import { CopyPhoneButton } from './CopyPhoneButton';
 import { TicketBusinessInfo } from './TicketDetailDrawer.types';
 import { SubscriptionResourceSummary } from '../../types/customerSupport';
 import { drawerStyles as styles, STATUS_OPTIONS, PRIORITY_OPTIONS } from './TicketDetailDrawer.styles';
@@ -92,6 +94,8 @@ export const TicketDetailSections: React.FC<TicketDetailSectionsProps> = ({
   onNavigateToEntity,
   onViewBusinessProfile,
 }) => {
+  const isUnassigned = !ticket.assigned_to_id && (!ticket.assigned_to_name || ticket.assigned_to_name === 'Unassigned');
+
   const slaIcon =
     slaBadge.statusKind === 'met' ? (
       <CheckCircle2 size={13} />
@@ -223,9 +227,26 @@ export const TicketDetailSections: React.FC<TicketDetailSectionsProps> = ({
             <span style={styles.metaValue}>{ticket.assigned_to_name || 'Unassigned'}</span>
           </div>
           {onTransferClick && (
-            <button type="button" onClick={onTransferClick} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 12px', borderRadius: '8px', backgroundColor: '#F3E8FF', border: '1px solid #E9D5FF', color: '#7E22CE', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}>
-              <Share2 size={13} />
-              <span>Transfer</span>
+            <button
+              type="button"
+              data-testid={isUnassigned ? 'drawer-assign-ticket-btn' : 'drawer-transfer-ticket-btn'}
+              onClick={onTransferClick}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 12px',
+                borderRadius: '8px',
+                backgroundColor: isUnassigned ? '#ECFDF5' : '#F3E8FF',
+                border: isUnassigned ? '1px solid #A7F3D0' : '1px solid #E9D5FF',
+                color: isUnassigned ? '#047857' : '#7E22CE',
+                fontSize: '0.8rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              {isUnassigned ? <UserPlus size={13} /> : <Share2 size={13} />}
+              <span>{isUnassigned ? 'Assign Ticket' : 'Transfer'}</span>
             </button>
           )}
         </div>
@@ -284,8 +305,9 @@ export const TicketDetailSections: React.FC<TicketDetailSectionsProps> = ({
             <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0F172A' }}>{callerName}</div>
             <div style={{ fontSize: '0.78rem', color: '#64748B' }}>{callerDesignation} {callerDept ? `• ${callerDept}` : ''}</div>
             {callerPhone && (
-              <div data-testid="drawer-caller-phone" style={{ fontSize: '0.8rem', fontWeight: 600, color: '#0F172A', marginTop: '4px' }}>
-                📞 {callerPhone}
+              <div data-testid="drawer-caller-phone" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', fontWeight: 600, color: '#0F172A', marginTop: '4px', flexWrap: 'wrap' }}>
+                <span>📞 {callerPhone}</span>
+                <CopyPhoneButton phone={callerPhone} testId="drawer-copy-phone-btn" />
               </div>
             )}
             {callerEmail && (
