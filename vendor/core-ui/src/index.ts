@@ -120,6 +120,8 @@ export { UIRegistry } from './registry/registry';
 export type { RouteConfig, NavItemConfig, SearchItemConfig, PartyDataBridge } from './registry/registry';
 export { DataTable } from './components/DataTable.desktop';
 export type { Column } from './components/DataTable.desktop';
+export { ToolbarOverflowMenu } from './components/ToolbarOverflowMenu';
+export type { ToolbarOverflowMenuItem, ToolbarOverflowMenuProps } from './components/ToolbarOverflowMenu';
 export { CardDataList } from './components/CardDataList';
 export type { CardDataListProps } from './components/CardDataList';
 export { CardDataListMobile } from './components/CardDataList.mobile';

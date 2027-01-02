@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { DataTable, Button, TableRowActions } from '@geeksman/core-ui';
+import { DataTable, Button, TableRowActions, ToolbarOverflowMenu } from '@geeksman/core-ui';
 import {
   Plus,
   ArrowRightLeft,
@@ -328,12 +328,20 @@ export const SalesInvoiceListDesktop: React.FC<SalesInvoiceListDesktopProps> = (
           columnFilters={columnFilters}
           setColumnFilters={setColumnFilters}
           onRowClick={handleRowClick}
+          selectedRowId={typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('highlightedId') : null}
           actionButton={
             <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'center' }}>
-              <Button onClick={() => setShowConvertModal(true)} variant="secondary">
-                <ArrowRightLeft size={14} />
-                <span>Convert Sales Order</span>
-              </Button>
+              <ToolbarOverflowMenu
+                items={[
+                  {
+                    key: 'convert-sales-order',
+                    label: 'Convert Sales Order',
+                    icon: <ArrowRightLeft size={14} />,
+                    testId: 'btn-convert-sales-order',
+                    onClick: () => setShowConvertModal(true),
+                  },
+                ]}
+              />
               <Button onClick={onOpenCreateModal} variant="primary">
                 <Plus size={15} />
                 <span>+ Create Invoice</span>
