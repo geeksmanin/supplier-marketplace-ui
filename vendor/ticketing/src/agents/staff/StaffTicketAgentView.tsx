@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { ArrowLeft, MessageSquare, Plus, Ticket } from 'lucide-react';
-import { AgentConfig, AgentContext, AgentAvatar, VerifiedBlueTick, CustomerCareIcon } from '@geeksman/core-ui';
+import { ArrowLeft, MessageSquare, Plus, Ticket, Trash2 } from 'lucide-react';
+import { AgentConfig, AgentContext, AgentAvatar, VerifiedBlueTick, CustomerCareIcon, ToolbarOverflowMenu, ConfirmModal, getCurrentUser } from '@geeksman/core-ui';
 import { StaffTicketChatTab } from './StaffTicketChatTab';
 import { StaffTicketInboxTab } from './StaffTicketInboxTab';
+import { useStaffTicketing } from '../hooks/useStaffTicketing';
+import { clearAllTicketThreadsFromSQLite } from '../../utils/ticketingLocalDB';
 
 export interface StaffTicketAgentViewProps {
   agent: AgentConfig;
@@ -16,6 +18,9 @@ export const StaffTicketAgentView: React.FC<StaffTicketAgentViewProps> = ({
   onBack,
 }) => {
   const [activeTab, setActiveTab] = useState<'chat' | 'tickets'>('tickets');
+  const [showClearAllConfirm, setShowClearAllConfirm] = useState(false);
+  const currentUser = getCurrentUser();
+  const { deleteAllTickets } = useStaffTicketing(context?.currentUserId || currentUser.userId, false);
 
   return (
     <div
@@ -78,8 +83,20 @@ export const StaffTicketAgentView: React.FC<StaffTicketAgentViewProps> = ({
           </div>
         </div>
 
-        {/* Right controls: New Ticket + Tab switch */}
+        {/* Right controls: New Ticket + 3-dots + Tab switch */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <ToolbarOverflowMenu
+            items={[
+              {
+                key: 'clear-all-tickets',
+                label: 'Clear All Tickets',
+                description: 'Delete all support tickets, threads, and local cache',
+                icon: <Trash2 size={15} color="#dc2626" />,
+                testId: 'btn-clear-all-tickets',
+                onClick: () => setShowClearAllConfirm(true),
+              },
+            ]}
+          />
           <button
             type="button"
             onClick={() => {
@@ -171,6 +188,28 @@ export const StaffTicketAgentView: React.FC<StaffTicketAgentViewProps> = ({
           />
         )}
       </div>
+
+      <ConfirmModal
+        key={showClearAllConfirm ? 'clear-all-open' : 'clear-all-closed'}
+        isOpen={showClearAllConfirm}
+        title="Clear All Tickets?"
+        message="This will permanently delete all support tickets and their conversation threads from the server and local storage across all connected devices."
+        confirmText="Clear All Tickets"
+        cancelText="Cancel"
+        variant="danger"
+        onConfirm={async () => {
+          setShowClearAllConfirm(false);
+          try {
+            await deleteAllTickets();
+            await clearAllTicketThreadsFromSQLite();
+            context?.showToast?.('All tickets cleared', 'success');
+          } catch (err: unknown) {
+            const msg = err instanceof Error ? err.message : 'Failed to clear all tickets';
+            context?.showToast?.(msg, 'error');
+          }
+        }}
+        onCancel={() => setShowClearAllConfirm(false)}
+      />
     </div>
   );
 };

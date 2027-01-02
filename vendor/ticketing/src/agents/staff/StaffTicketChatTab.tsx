@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Clock, Share2, Info, UserCheck } from 'lucide-react';
-import { AgentTabProps, getCurrentUser } from '@geeksman/core-ui';
+import { CheckCircle2, Clock, Share2, Info, UserCheck, Trash2 } from 'lucide-react';
+import { AgentTabProps, ConfirmModal, getCurrentUser } from '@geeksman/core-ui';
 import { WhatsAppChatRoom, WhatsAppChatMenuAction } from '@geeksman/comments';
 import { useStaffTicketing, StaffTicketItem, TransferPayload } from '../hooks/useStaffTicketing';
 import { useStaffTicketChat } from '../hooks/useStaffTicketChat';
@@ -32,6 +32,7 @@ export const StaffTicketChatTab: React.FC<StaffTicketChatTabProps> = ({
   const {
     activeTicket: hookActiveTicket,
     transferTicket: hookTransferTicket,
+    deleteTicket,
   } = useStaffTicketing(currentUserId, false);
 
   const activeTicket = propSelectedTicket !== undefined ? propSelectedTicket : hookActiveTicket;
@@ -47,6 +48,7 @@ export const StaffTicketChatTab: React.FC<StaffTicketChatTabProps> = ({
 
   const [showTransferModal, setShowTransferModal] = useState(false);
   const [isDetailDrawerOpen, setIsDetailDrawerOpen] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   const {
     channelId,
@@ -114,6 +116,12 @@ export const StaffTicketChatTab: React.FC<StaffTicketChatTabProps> = ({
       label: 'Transfer Ticket',
       icon: <Share2 size={16} color="#7E22CE" />,
       onClick: () => setShowTransferModal(true),
+    },
+    {
+      id: 'delete-ticket',
+      label: 'Delete Ticket',
+      icon: <Trash2 size={16} color="#dc2626" />,
+      onClick: () => setShowDeleteConfirm(true),
     },
   ];
 
@@ -410,6 +418,27 @@ export const StaffTicketChatTab: React.FC<StaffTicketChatTabProps> = ({
         onViewBusinessProfile={(ownerId) => {
           window.location.hash = `#/organisations/${ownerId}`;
         }}
+      />
+
+      <ConfirmModal
+        key={showDeleteConfirm ? `del-${activeTicket.id}` : 'del-closed'}
+        isOpen={showDeleteConfirm}
+        title="Delete Ticket?"
+        message={`Are you sure you want to delete ticket ${ticketNumber ? `#${ticketNumber}` : ''}? This will remove the ticket and its conversation thread across all devices.`}
+        confirmText="Delete Ticket"
+        cancelText="Cancel"
+        variant="danger"
+        onConfirm={async () => {
+          setShowDeleteConfirm(false);
+          try {
+            await deleteTicket(activeTicket.id);
+            context?.showToast?.('Ticket deleted', 'success');
+          } catch (err: unknown) {
+            const msg = err instanceof Error ? err.message : 'Failed to delete ticket';
+            context?.showToast?.(msg, 'error');
+          }
+        }}
+        onCancel={() => setShowDeleteConfirm(false)}
       />
     </div>
   );

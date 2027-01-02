@@ -67,6 +67,19 @@ export function handleSamwadNotificationEvent(ev: any): void {
   }
 
   if (action === 'clear') {
+    if (entity === 'ticket') {
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(
+          new CustomEvent('samwad_tickets_cleared', {
+            detail: {
+              tenant_code: meta?.tenant_code,
+              business_code: meta?.business_code,
+            },
+          })
+        );
+      }
+      return;
+    }
     if (threadId) {
       deleteCachedMessagesForThread(threadId).catch(() => {});
     }
@@ -76,7 +89,12 @@ export function handleSamwadNotificationEvent(ev: any): void {
   if (entity === 'ticket') {
     const ticketId = String(meta?.ticket_id || meta?.entity_id || '').trim();
     if (ticketId && typeof window !== 'undefined') {
-      const eventName = action === 'create' ? 'samwad_thread_created' : 'samwad_thread_updated';
+      const eventName =
+        action === 'delete'
+          ? 'samwad_thread_deleted'
+          : action === 'create'
+            ? 'samwad_thread_created'
+            : 'samwad_thread_updated';
       window.dispatchEvent(
         new CustomEvent(eventName, {
           detail: {

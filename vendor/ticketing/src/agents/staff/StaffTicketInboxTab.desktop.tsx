@@ -38,6 +38,7 @@ export const StaffTicketInboxTabDesktop: React.FC<StaffTicketInboxTabViewProps> 
   handleTicketStatusChange,
   handleTicketTransfer,
   handleModalTransfer,
+  handleClearAllTickets,
 }) => (
   <div
     style={{
@@ -66,6 +67,7 @@ export const StaffTicketInboxTabDesktop: React.FC<StaffTicketInboxTabViewProps> 
       onRefresh={refreshThreads}
       onLoadMore={loadMore}
       onSelectThread={(thread) => setActiveThread(thread)}
+      onClearAllTickets={handleClearAllTickets}
     />
 
     <div

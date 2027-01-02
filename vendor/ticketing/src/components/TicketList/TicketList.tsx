@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, DataTable, ConfirmModal, Select } from '@geeksman/core-ui';
+import { Button, DataTable, ConfirmModal, Select, ToolbarOverflowMenu } from '@geeksman/core-ui';
 import { useTicketList } from './useTicketList';
 import { createTicketListColumns } from './ticketListColumns';
 
@@ -19,6 +19,7 @@ export const TicketList: React.FC = () => {
     columnFilters,
     setColumnFilters,
     isConfirmOpen,
+    isClearAllConfirmOpen,
     fetchTickets,
     handleOpenCreate,
     handleOpenEdit,
@@ -26,6 +27,9 @@ export const TicketList: React.FC = () => {
     handleDeleteClick,
     handleConfirmDelete,
     handleCancelDelete,
+    handleClearAllClick,
+    handleConfirmClearAll,
+    handleCancelClearAll,
   } = useTicketList();
 
   const columns = createTicketListColumns({
@@ -66,6 +70,17 @@ export const TicketList: React.FC = () => {
               { value: 'assigned_to_my_team', label: 'Assigned to My Team(s)' },
             ]}
           />
+          <ToolbarOverflowMenu
+            items={[
+              {
+                key: 'clear-all-tickets',
+                label: 'Clear All Tickets',
+                description: 'Delete all tickets, threads, and local cache',
+                testId: 'btn-clear-all-tickets',
+                onClick: handleClearAllClick,
+              },
+            ]}
+          />
           <Button onClick={handleOpenCreate}>+ New ticket</Button>
         </div>
       </div>
@@ -92,6 +107,7 @@ export const TicketList: React.FC = () => {
         columnFilters={columnFilters}
         setColumnFilters={setColumnFilters}
         onRowClick={handleOpenView}
+        selectedRowId={typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('highlightedId') : null}
       />
 
       <ConfirmModal
@@ -103,6 +119,17 @@ export const TicketList: React.FC = () => {
         variant="danger"
         onConfirm={handleConfirmDelete}
         onCancel={handleCancelDelete}
+      />
+
+      <ConfirmModal
+        isOpen={isClearAllConfirmOpen}
+        title="Clear All Tickets?"
+        message="This will permanently delete all tickets and their conversation threads from the server and local storage."
+        confirmText="Clear All"
+        cancelText="Cancel"
+        variant="danger"
+        onConfirm={handleConfirmClearAll}
+        onCancel={handleCancelClearAll}
       />
     </div>
   );
