@@ -17,6 +17,7 @@ export function useTicketList() {
   const [error, setError] = useState('');
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const [ticketToDelete, setTicketToDelete] = useState<string | null>(null);
+  const [isClearAllConfirmOpen, setIsClearAllConfirmOpen] = useState(false);
 
   const currentPage = Number(searchParams.get('page')) || 1;
   const pageSize = Number(searchParams.get('limit')) || 10;
@@ -168,9 +169,13 @@ export function useTicketList() {
     if (!ticketToDelete) return;
     try {
       await ticketingClient.delete(`/tickets/${ticketToDelete}`);
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('samwad_thread_deleted', { detail: { threadId: ticketToDelete, ticketId: ticketToDelete, entity_type: 'ticket' } }));
+      }
       fetchTickets();
-    } catch (err: any) {
-      setError(err.response?.data?.message || err.message || 'Failed to delete ticket');
+    } catch (err: unknown) {
+      const e = err as { response?: { data?: { message?: string } }; message?: string };
+      setError(e.response?.data?.message || e.message || 'Failed to delete ticket');
     } finally {
       setIsConfirmOpen(false);
       setTicketToDelete(null);
@@ -180,6 +185,29 @@ export function useTicketList() {
   const handleCancelDelete = () => {
     setIsConfirmOpen(false);
     setTicketToDelete(null);
+  };
+
+  const handleClearAllClick = () => {
+    setIsClearAllConfirmOpen(true);
+  };
+
+  const handleConfirmClearAll = async () => {
+    try {
+      await ticketingClient.delete('/tickets');
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('samwad_tickets_cleared'));
+      }
+      fetchTickets();
+    } catch (err: unknown) {
+      const e = err as { response?: { data?: { message?: string } }; message?: string };
+      setError(e.response?.data?.message || e.message || 'Failed to clear all tickets');
+    } finally {
+      setIsClearAllConfirmOpen(false);
+    }
+  };
+
+  const handleCancelClearAll = () => {
+    setIsClearAllConfirmOpen(false);
   };
 
   return {
@@ -197,6 +225,7 @@ export function useTicketList() {
     columnFilters,
     setColumnFilters,
     isConfirmOpen,
+    isClearAllConfirmOpen,
     fetchTickets,
     handleOpenCreate,
     handleOpenEdit,
@@ -204,5 +233,8 @@ export function useTicketList() {
     handleDeleteClick,
     handleConfirmDelete,
     handleCancelDelete,
+    handleClearAllClick,
+    handleConfirmClearAll,
+    handleCancelClearAll,
   };
 }
