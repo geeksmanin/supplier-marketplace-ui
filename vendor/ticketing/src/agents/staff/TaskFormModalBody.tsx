@@ -18,7 +18,7 @@ export const TaskFormModalBody: React.FC<TaskFormModalProps & { mobile?: boolean
   const form = useTaskFormModal(editingTask, onSubmit);
   if (!isOpen) return null;
 
-  const modalTitle = editingTask ? 'Edit Group Brief' : 'New Group Ticket';
+  const modalTitle = editingTask ? 'Edit Group Brief' : 'New Group Task';
   const labelStyle: React.CSSProperties = { display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 4 };
 
   return (
@@ -42,7 +42,7 @@ export const TaskFormModalBody: React.FC<TaskFormModalProps & { mobile?: boolean
 
         <form onSubmit={form.handleFormSubmit} style={{ padding: 18, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div>
-            <label htmlFor="task-brief-title-input" style={labelStyle}>Group Ticket Title</label>
+            <label htmlFor="task-brief-title-input" style={labelStyle}>Group Task Title</label>
             <input
               id="task-brief-title-input"
               type="text"
@@ -97,7 +97,7 @@ export const TaskFormModalBody: React.FC<TaskFormModalProps & { mobile?: boolean
           <div className="task-modal-footer">
             <button type="button" onClick={onClose} className="task-agent-secondary-btn">Cancel</button>
             <button type="submit" disabled={saving} className="task-agent-primary-btn">
-              {saving ? 'Saving...' : editingTask ? 'Save Changes' : 'Create Group Ticket'}
+              {saving ? 'Saving...' : editingTask ? 'Save Changes' : 'Create Group Task'}
             </button>
           </div>
         </form>
