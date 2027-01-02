@@ -251,37 +251,38 @@ export const MaxxSyncButton: React.FC<MaxxSyncButtonProps> = ({
     }
   };
 
+  if (!isMaxxEnabled && !showModal) {
+    return null;
+  }
+
   return (
     <>
-      <button
-        type="button"
-        className={className}
-        onClick={isMaxxEnabled ? handleOpenModal : undefined}
-        disabled={!isMaxxEnabled}
-        style={maxxStyles.triggerBtn(isMaxxEnabled, style)}
-        onMouseEnter={(e) => {
-          if (isMaxxEnabled) {
+      {isMaxxEnabled && (
+        <button
+          type="button"
+          className={className}
+          onClick={handleOpenModal}
+          style={maxxStyles.triggerBtn(true, style)}
+          onMouseEnter={(e) => {
             e.currentTarget.style.transform = 'translateY(-1px)';
             e.currentTarget.style.boxShadow = '0 3px 8px rgba(79, 70, 229, 0.35)';
-          }
-        }}
-        onMouseLeave={(e) => {
-          if (isMaxxEnabled) {
+          }}
+          onMouseLeave={(e) => {
             e.currentTarget.style.transform = 'translateY(0)';
             e.currentTarget.style.boxShadow = '0 1px 3px rgba(79, 70, 229, 0.25)';
-          }
-        }}
-        title={!isMaxxEnabled ? 'MaxxERP integration is not enabled' : 'Import or Sync organisations from MaxxERP'}
-      >
-        {isOrderSyncing ? (
-          <SpinnerIcon size={14} />
-        ) : isAccountMode ? (
-          <RefreshIcon size={14} strokeWidth={2.3} />
-        ) : (
-          <UploadIcon size={14} strokeWidth={2.3} />
-        )}
-        <span>{labelToDisplay}</span>
-      </button>
+          }}
+          title="Import or Sync organisations from MaxxERP"
+        >
+          {isOrderSyncing ? (
+            <SpinnerIcon size={14} />
+          ) : isAccountMode ? (
+            <RefreshIcon size={14} strokeWidth={2.3} />
+          ) : (
+            <UploadIcon size={14} strokeWidth={2.3} />
+          )}
+          <span>{labelToDisplay}</span>
+        </button>
+      )}
 
       {/* Modal */}
       {showModal && (
