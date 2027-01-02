@@ -8,6 +8,7 @@ import {
   FilterIcon,
   GridIcon,
   RefreshIcon,
+  ToolbarOverflowMenu,
 } from '@geeksman/core-ui';
 import { ALL_COLUMNS } from './ProductList.types';
 import type { Product, ProductListDesktopProps } from './ProductList.types';
@@ -272,29 +273,24 @@ export const ProductListDesktop: React.FC<ProductListDesktopProps> = (props) => 
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={onRefresh}
-            disabled={loading}
-            style={{
-              padding: '0.45rem 0.65rem',
-              border: '1px solid var(--color-border, #cbd5e1)',
-              borderRadius: '8px',
-              backgroundColor: 'var(--color-surface, #ffffff)',
-              color: 'var(--color-text-secondary, #475569)',
-              cursor: loading ? 'not-allowed' : 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-            title="Refresh Products"
-          >
-            <RefreshIcon size={15} className={loading ? 'animate-spin' : ''} />
-          </button>
-
-          <Button onClick={() => setUiState((s) => ({ ...s, isImportOpen: true }))} variant="secondary" style={{ padding: '0.4rem 0.75rem', fontSize: '0.85rem' }}>
-            Import
-          </Button>
+          <ToolbarOverflowMenu
+            items={[
+              {
+                key: 'refresh',
+                label: 'Refresh Products',
+                icon: <RefreshIcon size={14} className={loading ? 'animate-spin' : ''} />,
+                disabled: loading,
+                testId: 'btn-refresh-products',
+                onClick: () => onRefresh(),
+              },
+              {
+                key: 'import',
+                label: 'Import',
+                testId: 'btn-import-products',
+                onClick: () => setUiState((s) => ({ ...s, isImportOpen: true })),
+              },
+            ]}
+          />
 
           <Button onClick={handleOpenCreate} variant="primary" style={{ padding: '0.4rem 1rem', fontSize: '0.85rem', fontWeight: 600, whiteSpace: 'nowrap' }}>
             + Create Product

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, DataTable, ImageIcon } from '@geeksman/core-ui';
+import { Button, DataTable, ImageIcon, ToolbarOverflowMenu } from '@geeksman/core-ui';
 import type { InventoryItem } from './ItemList.types';
 
 interface ItemListDesktopProps {
@@ -177,11 +177,20 @@ export const ItemListDesktop: React.FC<ItemListDesktopProps> = ({
           onRowClick={onItemClick}
           columnFilters={columnFilters}
           setColumnFilters={setColumnFilters}
+          selectedRowId={typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('highlightedId') : null}
           actionButton={
-            <div style={{ display: 'flex', gap: '8px' }}>
-              <Button variant="secondary" onClick={handleSyncCatalogue} disabled={syncing}>
-                {syncing ? 'Syncing...' : 'Sync from Catalogue'}
-              </Button>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+              <ToolbarOverflowMenu
+                items={[
+                  {
+                    key: 'sync-catalogue',
+                    label: syncing ? 'Syncing...' : 'Sync from Catalogue',
+                    disabled: syncing,
+                    testId: 'btn-sync-catalogue',
+                    onClick: () => handleSyncCatalogue(),
+                  },
+                ]}
+              />
               <Button variant="primary" onClick={onRegisterItem}>+ Register Inventory Item</Button>
             </div>
           }

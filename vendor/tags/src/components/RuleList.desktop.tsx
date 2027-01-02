@@ -1,5 +1,5 @@
 import React from 'react';
-import { DataTable, Column, Button, FileTextIcon, EditIcon, DeleteIcon } from '@geeksman/core-ui';
+import { DataTable, Column, Button, FileTextIcon, EditIcon, DeleteIcon, ToolbarOverflowMenu } from '@geeksman/core-ui';
 import { RuleDefinition } from '../types/rule';
 
 interface RuleListDesktopProps {
@@ -307,6 +307,7 @@ export const RuleListDesktop: React.FC<RuleListDesktopProps> = ({
         data={rules}
         searchVal={search}
         setSearchVal={onSearchChange}
+        selectedRowId={typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('highlightedId') : null}
         searchPlaceholder="Search rules, triggers, tags..."
         pageSize={pageSize}
         setPageSize={onPageSizeChange}
@@ -343,14 +344,17 @@ export const RuleListDesktop: React.FC<RuleListDesktopProps> = ({
         }
         actionButton={
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-            <Button
-              variant="secondary"
-              onClick={() => onViewLogs()}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-            >
-              <FileTextIcon size={14} />
-              Audit Logs
-            </Button>
+            <ToolbarOverflowMenu
+              items={[
+                {
+                  key: 'audit-logs',
+                  label: 'Audit Logs',
+                  icon: <FileTextIcon size={14} />,
+                  testId: 'btn-rule-audit-logs',
+                  onClick: () => onViewLogs(),
+                },
+              ]}
+            />
             <Button
               variant="primary"
               onClick={onCreateClick}
