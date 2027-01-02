@@ -486,14 +486,35 @@ export function useStaffTicketing(currentStaffId?: string, autoFetch = true) {
       if (activeTicket && activeTicket.id === ticketId) {
         setActiveTicket(null);
       }
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('samwad_thread_deleted', { detail: { threadId: ticketId, ticketId, entity_type: 'ticket' } }));
+      }
       return true;
     } catch (e) {
-      console.warn(`Failed to delete ticket ${ticketId}:`, e);
       throw e;
     } finally {
       setUpdating(false);
     }
   }, [activeTicket]);
+
+  const deleteAllTickets = useCallback(async (): Promise<boolean> => {
+    setUpdating(true);
+    try {
+      await apiClient.delete('/ticketing/tickets');
+      invalidateTicketsCache();
+      setTickets([]);
+      setTotalResults(0);
+      setActiveTicket(null);
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('samwad_tickets_cleared'));
+      }
+      return true;
+    } catch (e) {
+      throw e;
+    } finally {
+      setUpdating(false);
+    }
+  }, []);
 
   return {
     tickets,
@@ -512,6 +533,7 @@ export function useStaffTicketing(currentStaffId?: string, autoFetch = true) {
     fetchTicketDetail,
     updateTicket,
     deleteTicket,
+    deleteAllTickets,
     updateTicketStatus,
     transferTicket,
   };

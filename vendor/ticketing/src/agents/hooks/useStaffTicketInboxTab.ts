@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { AgentContext, AgentTabProps } from '@geeksman/core-ui';
 import { useTicketThreads, TicketThreadItem, TicketScopeFilter } from './useTicketThreads';
 import { StaffTicketItem, TransferPayload, useStaffTicketing } from './useStaffTicketing';
+import { clearAllTicketThreadsFromSQLite } from '../../utils/ticketingLocalDB';
 
 export interface StaffTicketInboxTabViewProps extends AgentTabProps {
   threads: TicketThreadItem[];
@@ -24,6 +25,7 @@ export interface StaffTicketInboxTabViewProps extends AgentTabProps {
   handleTicketStatusChange: (ticketId: string, newStatus: string) => Promise<boolean>;
   handleTicketTransfer: (ticketId: string, payload: TransferPayload) => Promise<boolean>;
   handleModalTransfer: (ticketId: string, payload: TransferPayload) => Promise<void>;
+  handleClearAllTickets: () => Promise<void>;
 }
 
 /**
@@ -49,7 +51,7 @@ export function useStaffTicketInboxTab(context?: AgentContext) {
   } = useTicketThreads(staffId);
 
   const [transferTargetTicket, setTransferTargetTicket] = useState<StaffTicketItem | null>(null);
-  const { transferTicket: persistTransfer } = useStaffTicketing(staffId, false);
+  const { transferTicket: persistTransfer, deleteAllTickets } = useStaffTicketing(staffId, false);
 
   useEffect(() => {
     if (!activeThread && threads.length > 0) {
@@ -143,6 +145,11 @@ export function useStaffTicketInboxTab(context?: AgentContext) {
     [activeThread, patchThreadInPlace, persistTransfer]
   );
 
+  const handleClearAllTickets = useCallback(async () => {
+    await deleteAllTickets();
+    await clearAllTicketThreadsFromSQLite();
+  }, [deleteAllTickets]);
+
   return {
     threads,
     loading,
@@ -164,5 +171,6 @@ export function useStaffTicketInboxTab(context?: AgentContext) {
     handleTicketStatusChange,
     handleTicketTransfer,
     handleModalTransfer,
+    handleClearAllTickets,
   };
 }

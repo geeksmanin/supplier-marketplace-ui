@@ -40,8 +40,8 @@ export const StaffTaskAgentView: React.FC<StaffTaskAgentViewProps> = (props) => 
       <ConfirmModal
         key={selectedTask ? `verify-${selectedTask.id}` : 'verify-none'}
         isOpen={verifyConfirmOpen}
-        title="Mark Group Ticket as CHECKED?"
-        message="This will mark the Group Ticket as verified and resolved."
+        title="Mark Group Task as CHECKED?"
+        message="This will mark the Group Task as verified and resolved."
         confirmText="Yes, Mark CHECKED"
         cancelText="Cancel"
         onConfirm={handleConfirmVerify}
@@ -50,8 +50,8 @@ export const StaffTaskAgentView: React.FC<StaffTaskAgentViewProps> = (props) => 
       <ConfirmModal
         key={selectedTask ? `delete-${selectedTask.id}` : 'delete-none'}
         isOpen={deleteConfirmOpen}
-        title="Delete Group Ticket?"
-        message={`Are you sure you want to delete "${selectedTask?.title || 'this Group Ticket'}"? This action cannot be undone.`}
+        title="Delete Group Task?"
+        message={`Are you sure you want to delete "${selectedTask?.title || 'this Group Task'}"? This action cannot be undone.`}
         confirmText="Yes, Delete"
         cancelText="Cancel"
         variant="danger"

@@ -233,6 +233,18 @@ export async function deleteTicketThreadFromSQLite(threadId: string): Promise<vo
   }
 }
 
+export async function clearAllTicketThreadsFromSQLite(): Promise<void> {
+  await writeFallbackStore('threads', [], true).catch(() => {});
+  const db = getUserSQLiteDB();
+  if (!db || db.platform === 'indexeddb') return;
+  await db.transaction(async (tx: { execute: (sql: string) => Promise<unknown> }) => {
+    await tx.execute(
+      `DELETE FROM samwad_messages WHERE thread_id IN (SELECT id FROM samwad_threads WHERE thread_type = 'ticket')`
+    );
+    await tx.execute(`DELETE FROM samwad_threads WHERE thread_type = 'ticket'`);
+  });
+}
+
 export async function getTicketThreadMetricsFromSQLite(staffId?: string): Promise<{
   totalOpen: number;
   myOpen: number;
