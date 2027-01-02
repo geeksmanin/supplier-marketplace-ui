@@ -1,6 +1,7 @@
 import React from 'react';
 import { Bot, X, Check, ShieldAlert } from 'lucide-react';
 import { useSamwadSettingsModal } from '../../hooks/useSamwadSettingsModal';
+import { AgentAvatar } from '../AgentAvatar';
 import { styles } from '../SettingsMobile.styles';
 
 export interface MobileAgentsModalProps {
@@ -69,7 +70,7 @@ export const MobileAgentsModal: React.FC<MobileAgentsModalProps> = ({
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1, minWidth: 0, paddingRight: 8 }}>
                   <div style={{ width: 34, height: 34, borderRadius: 8, backgroundColor: isChecked ? '#E8FAF4' : '#F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}>
-                    {ag.avatarIcon}
+                    <AgentAvatar size={26} icon={ag.avatarIcon} isVerified={false} />
                   </div>
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>

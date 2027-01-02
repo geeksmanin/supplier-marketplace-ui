@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, DataTable, Select } from '@geeksman/core-ui';
+import { Button, DataTable, Select, TableRowActions } from '@geeksman/core-ui';
 import { LeadsPipelineSubProps, STAGES, Lead } from './LeadsPipeline.types';
 import { leadsPipelineStyles as s } from './LeadsPipeline.styles';
 
@@ -118,30 +118,15 @@ export const LeadsPipelineDesktop: React.FC<LeadsPipelineSubProps> = ({
     {
       key: 'actions',
       label: 'Actions',
-      width: '140px',
-      render: (_v: any, row: Lead) => (
-        <div style={{ display: 'flex', gap: '0.4rem' }}>
-          <Button
-            variant="secondary"
-            onClick={(e: any) => {
-              e.stopPropagation();
-              onNavigateDetail(row.id);
-            }}
-            style={{ padding: '0.25rem 0.6rem', fontSize: '0.75rem' }}
-          >
-            View
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={(e: any) => {
-              e.stopPropagation();
-              onNavigateEdit(row.id);
-            }}
-            style={{ padding: '0.25rem 0.6rem', fontSize: '0.75rem' }}
-          >
-            Edit
-          </Button>
-        </div>
+      width: '80px',
+      align: 'center' as const,
+      render: (_v: unknown, row: Lead) => (
+        <TableRowActions
+          onView={() => onNavigateDetail(row.id)}
+          onEdit={() => onNavigateEdit(row.id)}
+          viewTitle="View"
+          editTitle="Edit"
+        />
       )
     }
   ];
