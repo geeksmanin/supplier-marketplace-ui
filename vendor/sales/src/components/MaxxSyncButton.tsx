@@ -33,38 +33,43 @@ export const MaxxSyncButton: React.FC<MaxxSyncButtonProps> = ({
   const defaultBtnLabel = target === 'quotations' ? (isAccountMode ? 'Sync Enquiries' : 'Maxx Sync') : isAccountMode ? 'Sync Account' : 'Maxx Sync';
   const labelToDisplay = buttonLabel || defaultBtnLabel;
 
+  if (!isMaxxEnabled && !showModal) {
+    return null;
+  }
+
   return (
     <>
-      <button
-        type="button"
-        className={className}
-        onClick={isMaxxEnabled ? () => setShowModal(true) : undefined}
-        disabled={!isMaxxEnabled}
-        style={{
-          padding: '0.35rem 0.75rem',
-          height: '34px',
-          boxSizing: 'border-box',
-          fontSize: '0.8rem',
-          fontWeight: 600,
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '6px',
-          color: !isMaxxEnabled ? '#94a3b8' : '#ffffff',
-          background: !isMaxxEnabled ? '#e2e8f0' : 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
-          border: 'none',
-          borderRadius: '6px',
-          boxShadow: !isMaxxEnabled ? 'none' : '0 1px 3px rgba(79, 70, 229, 0.25)',
-          whiteSpace: 'nowrap',
-          cursor: !isMaxxEnabled ? 'not-allowed' : 'pointer',
-          opacity: !isMaxxEnabled ? 0.65 : 1,
-          flexShrink: 0,
-          ...style,
-        }}
-        title={!isMaxxEnabled ? 'MaxxERP integration is not enabled' : 'Sync Sales Orders from MaxxERP'}
-      >
-        <RefreshIcon size={14} strokeWidth={2.5} />
-        <span>{labelToDisplay}</span>
-      </button>
+      {isMaxxEnabled && (
+        <button
+          type="button"
+          className={className}
+          onClick={() => setShowModal(true)}
+          style={{
+            padding: '0.35rem 0.75rem',
+            height: '34px',
+            boxSizing: 'border-box',
+            fontSize: '0.8rem',
+            fontWeight: 600,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            color: 'var(--color-text-inverse)',
+            background: 'linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%)',
+            border: 'none',
+            borderRadius: '6px',
+            boxShadow: '0 1px 3px rgba(79, 70, 229, 0.25)',
+            whiteSpace: 'nowrap',
+            cursor: 'pointer',
+            opacity: 1,
+            flexShrink: 0,
+            ...style,
+          }}
+          title="Sync Sales Orders from MaxxERP"
+        >
+          <RefreshIcon size={14} strokeWidth={2.5} />
+          <span>{labelToDisplay}</span>
+        </button>
+      )}
 
       <MaxxSyncModalDialog
         isOpen={showModal}

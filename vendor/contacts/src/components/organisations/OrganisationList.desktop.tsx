@@ -3,12 +3,11 @@ import { styles } from './OrganisationList.desktop.styles';
 import type { OrganisationListProps } from './OrganisationList.types';
 import { Organisation360Skeleton } from './Organisation360Skeleton';
 import { Organisation360Workspace } from './Organisation360Workspace';
-import { DataTable } from '@geeksman/core-ui';
-import { WhatsAppIcon } from '@geeksman/core-ui';
+import { DataTable, ToolbarOverflowMenu, WhatsAppIcon } from '@geeksman/core-ui';
 import { OrganisationListDrawers } from './OrganisationListDrawers';
 import { AutoLinkByPhoneModal } from '../contacts/AutoLinkByPhoneModal';
 import { MaxxSyncButton } from '../MaxxSyncButton';
-import { Plus, Eye, Edit2, Trash2, Phone, Upload, PhoneCall } from 'lucide-react';
+import { Plus, Eye, Edit2, Trash2, Phone, Upload, PhoneCall, Filter } from 'lucide-react';
 
 export const OrganisationListDesktop: React.FC<OrganisationListProps> = (props) => {
   const {
@@ -198,46 +197,44 @@ export const OrganisationListDesktop: React.FC<OrganisationListProps> = (props) 
               onRowClick={handleSelectOrg}
               actionButton={
                 <div style={styles.tableActionGroup}>
-                  <button
-                    type="button"
-                    data-testid="btn-filter-missing-primary"
-                    onClick={() =>
-                      setColumnFilters({
-                        ...columnFilters,
-                        missing_primary: columnFilters.missing_primary === 'true' ? '' : 'true',
-                      })
-                    }
-                    style={{
-                      ...styles.linkByMobileBtn,
-                      backgroundColor: columnFilters.missing_primary === 'true' ? 'var(--bg-warning)' : undefined,
-                      borderColor: columnFilters.missing_primary === 'true' ? 'var(--border-warning)' : undefined,
-                      color: columnFilters.missing_primary === 'true' ? 'var(--color-warning)' : undefined,
-                    }}
-                    title="Filter organisations that have linked contacts without an active Primary Contact"
-                  >
-                    <span>Missing Primary</span>
-                  </button>
                   <MaxxSyncButton 
                     onSyncTriggered={fetchData} 
                     buttonLabel="Maxx Sync / Import" 
                     style={styles.maxxSyncBtn} 
                   />
-                  <button
-                    onClick={() => setShowAutoLinkModal(true)}
-                    style={styles.linkByMobileBtn}
-                    title="Search by mobile number and auto-link organisation & contact"
-                  >
-                    <PhoneCall size={18} color="#0284c7" />
-                    <span>Link by Mobile</span>
-                  </button>
-                  <button 
-                    onClick={() => onNavigate?.('/contacts-organisations/import')} 
-                    style={styles.importBtn}
-                  >
-                    <Upload size={18} />
-                    <span>Import</span>
-                  </button>
-                  <button onClick={() => onNavigate?.('/contacts-organisations/new')} style={styles.createBtn}>
+                  <ToolbarOverflowMenu
+                    items={[
+                      {
+                        key: 'missing-primary',
+                        label: 'Missing Primary',
+                        icon: <Filter size={15} />,
+                        active: columnFilters.missing_primary === 'true',
+                        testId: 'btn-filter-missing-primary',
+                        title: 'Filter organisations that have linked contacts without an active Primary Contact',
+                        onClick: () =>
+                          setColumnFilters({
+                            ...columnFilters,
+                            missing_primary: columnFilters.missing_primary === 'true' ? '' : 'true',
+                          }),
+                      },
+                      {
+                        key: 'link-by-mobile',
+                        label: 'Link by Mobile',
+                        icon: <PhoneCall size={15} color="#0284c7" />,
+                        testId: 'btn-link-by-mobile',
+                        title: 'Search by mobile number and auto-link organisation & contact',
+                        onClick: () => setShowAutoLinkModal(true),
+                      },
+                      {
+                        key: 'import',
+                        label: 'Import',
+                        icon: <Upload size={15} />,
+                        testId: 'btn-import-organisations',
+                        onClick: () => onNavigate?.('/contacts-organisations/import'),
+                      },
+                    ]}
+                  />
+                  <button type="button" onClick={() => onNavigate?.('/contacts-organisations/new')} style={styles.createBtn}>
                     <Plus size={18} />
                     <span>New Organisation</span>
                   </button>
