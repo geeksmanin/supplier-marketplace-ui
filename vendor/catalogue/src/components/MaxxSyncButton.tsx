@@ -157,68 +157,70 @@ export const MaxxSyncButton: React.FC<MaxxSyncButtonProps> = ({
     await triggerSync(force, syncDefaultLocations);
   };
 
+  if (!isMaxxEnabled && !showModal) {
+    return null;
+  }
+
   return (
     <>
-      <button
-        type="button"
-        className={className}
-        onClick={isMaxxEnabled && !isSyncing ? handleOpenModal : undefined}
-        disabled={!isMaxxEnabled || isSyncing}
-        style={{
-          padding: '0.42rem 0.95rem',
-          fontSize: '0.85rem',
-          fontWeight: 600,
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '6px',
-          color: !isMaxxEnabled ? '#94a3b8' : '#ffffff',
-          background: !isMaxxEnabled
-            ? '#e2e8f0'
-            : isSyncing
-            ? 'linear-gradient(135deg, #94a3b8 0%, #64748b 100%)'
-            : syncCooldownSec > 0
-              ? 'linear-gradient(135deg, #818cf8 0%, #6366f1 100%)'
-              : 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
-          border: 'none',
-          borderRadius: '6px',
-          boxShadow: !isMaxxEnabled || isSyncing
-            ? 'none'
-            : '0 2px 6px rgba(79, 70, 229, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2)',
-          whiteSpace: 'nowrap',
-          cursor: !isMaxxEnabled || isSyncing ? 'not-allowed' : 'pointer',
-          transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
-          opacity: !isMaxxEnabled ? 0.65 : syncCooldownSec > 0 ? 0.9 : 1,
-          ...style,
-        }}
-        onMouseEnter={(e) => {
-          if (isMaxxEnabled && !isSyncing) {
-            e.currentTarget.style.transform = 'translateY(-1px)';
-            e.currentTarget.style.boxShadow = '0 4px 12px rgba(79, 70, 229, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3)';
-          }
-        }}
-        onMouseLeave={(e) => {
-          if (isMaxxEnabled && !isSyncing) {
-            e.currentTarget.style.transform = 'translateY(0)';
-            e.currentTarget.style.boxShadow = '0 2px 6px rgba(79, 70, 229, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2)';
-          }
-        }}
-        title={
-          !isMaxxEnabled 
-            ? 'MaxxERP integration is not enabled' 
-            : syncCooldownSec > 0
+      {isMaxxEnabled && (
+        <button
+          type="button"
+          className={className}
+          onClick={!isSyncing ? handleOpenModal : undefined}
+          disabled={isSyncing}
+          style={{
+            padding: '0.42rem 0.95rem',
+            fontSize: '0.85rem',
+            fontWeight: 600,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            color: '#ffffff',
+            background: isSyncing
+              ? 'linear-gradient(135deg, #94a3b8 0%, #64748b 100%)'
+              : syncCooldownSec > 0
+                ? 'linear-gradient(135deg, #818cf8 0%, #6366f1 100%)'
+                : 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
+            border: 'none',
+            borderRadius: '6px',
+            boxShadow: isSyncing
+              ? 'none'
+              : '0 2px 6px rgba(79, 70, 229, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2)',
+            whiteSpace: 'nowrap',
+            cursor: isSyncing ? 'not-allowed' : 'pointer',
+            transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+            opacity: syncCooldownSec > 0 ? 0.9 : 1,
+            ...style,
+          }}
+          onMouseEnter={(e) => {
+            if (!isSyncing) {
+              e.currentTarget.style.transform = 'translateY(-1px)';
+              e.currentTarget.style.boxShadow = '0 4px 12px rgba(79, 70, 229, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3)';
+            }
+          }}
+          onMouseLeave={(e) => {
+            if (!isSyncing) {
+              e.currentTarget.style.transform = 'translateY(0)';
+              e.currentTarget.style.boxShadow = '0 2px 6px rgba(79, 70, 229, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2)';
+            }
+          }}
+          title={
+            syncCooldownSec > 0
               ? `Sync cooldown active (${formatRemainingTime(syncCooldownSec)} remaining)`
               : 'Sync products and variants from MaxxERP'
-        }
-      >
-        <RefreshIcon
-          size={14}
-          strokeWidth={2.5}
-          style={{
-            animation: isSyncing ? 'spin 1s linear infinite' : 'none',
-          }}
-        />
-        <span>{isSyncing ? 'Sync in Progress' : buttonLabel}</span>
-      </button>
+          }
+        >
+          <RefreshIcon
+            size={14}
+            strokeWidth={2.5}
+            style={{
+              animation: isSyncing ? 'spin 1s linear infinite' : 'none',
+            }}
+          />
+          <span>{isSyncing ? 'Sync in Progress' : buttonLabel}</span>
+        </button>
+      )}
 
       {/* Sync Configuration & Confirmation Modal */}
       {showModal && (

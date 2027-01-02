@@ -92,7 +92,7 @@ export const StaffTaskListPane: React.FC<StaffTaskListPaneProps> = ({
             <span className="task-list-header-title">Group Tasks</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <button type="button" onClick={onOpenNewModal} className="task-list-header-new-btn" aria-label="New Group Ticket">
+            <button type="button" onClick={onOpenNewModal} className="task-list-header-new-btn" aria-label="New Group Task">
               <Plus size={14} /> New
             </button>
           </div>
@@ -215,7 +215,7 @@ export const StaffTaskListPane: React.FC<StaffTaskListPaneProps> = ({
           </div>
         ) : filteredTasks.length === 0 ? (
           <div style={{ padding: 24, textAlign: 'center', opacity: 0.7, fontSize: 13 }}>
-            No group tickets found. Tap <strong>+ Task</strong> to publish one.
+            No group tasks found. Tap <strong>+ Task</strong> to publish one.
           </div>
         ) : (
           filteredTasks.map((task) => {
@@ -294,7 +294,7 @@ export const StaffTaskListPane: React.FC<StaffTaskListPaneProps> = ({
               onClick={onLoadMore}
               className="task-agent-secondary-btn task-load-more-btn"
             >
-              {loadingMore ? 'Loading more...' : 'Load More Group Tickets'}
+              {loadingMore ? 'Loading more...' : 'Load More Group Tasks'}
             </button>
           </div>
         )}

@@ -124,6 +124,14 @@ export function parseSamwadNotificationEvent(ev: any): ParsedSamwadEvent {
       entity = 'thread';
       action = 'update';
     } else if (
+      rawAction === 'tickets_cleared' ||
+      canonicalEvent === 'samwad.tickets.cleared' ||
+      rawType === 'samwad_tickets_cleared' ||
+      rawType === 'tickets_cleared'
+    ) {
+      entity = 'ticket';
+      action = 'clear';
+    } else if (
       rawAction === 'messages_cleared' ||
       rawType === 'samwad.messages_cleared' ||
       rawType === 'messages_cleared'

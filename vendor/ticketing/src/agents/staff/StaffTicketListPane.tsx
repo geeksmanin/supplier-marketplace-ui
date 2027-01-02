@@ -1,5 +1,6 @@
-import React from 'react';
-import { Search, RefreshCw, X, Ticket as TicketIcon } from 'lucide-react';
+import React, { useState } from 'react';
+import { Search, RefreshCw, X, Ticket as TicketIcon, Trash2 } from 'lucide-react';
+import { ConfirmModal, ToolbarOverflowMenu } from '@geeksman/core-ui';
 import { TicketThreadItem, TicketScopeFilter } from '../hooks/useTicketThreads';
 import { StaffTicketCard } from './StaffTicketCard';
 import './TaskAgent.css';
@@ -27,6 +28,7 @@ interface StaffTicketListPaneProps {
   onRefresh: () => void;
   onLoadMore: () => void;
   onSelectThread: (thread: TicketThreadItem) => void;
+  onClearAllTickets?: () => Promise<void>;
 }
 
 export const StaffTicketListPane: React.FC<StaffTicketListPaneProps> = ({
@@ -47,7 +49,11 @@ export const StaffTicketListPane: React.FC<StaffTicketListPaneProps> = ({
   onRefresh,
   onLoadMore,
   onSelectThread,
-}) => (
+  onClearAllTickets,
+}) => {
+  const [showClearConfirm, setShowClearConfirm] = useState(false);
+
+  return (
   <div
     data-testid="staff-ticket-queue-pane"
     className="task-agent-left-pane"
@@ -82,6 +88,20 @@ export const StaffTicketListPane: React.FC<StaffTicketListPaneProps> = ({
       >
         <RefreshCw size={15} />
       </button>
+      {onClearAllTickets && (
+        <ToolbarOverflowMenu
+          items={[
+            {
+              key: 'clear-all-tickets',
+              label: 'Clear All Tickets',
+              description: 'Delete all support tickets, threads, and local cache',
+              icon: <Trash2 size={15} color="#dc2626" />,
+              testId: 'btn-clear-all-tickets',
+              onClick: () => setShowClearConfirm(true),
+            },
+          ]}
+        />
+      )}
     </div>
 
     <div className="task-agent-filter-row">
@@ -153,5 +173,22 @@ export const StaffTicketListPane: React.FC<StaffTicketListPaneProps> = ({
         </>
       )}
     </div>
+    {onClearAllTickets && (
+      <ConfirmModal
+        key={showClearConfirm ? 'clear-all-open' : 'clear-all-closed'}
+        isOpen={showClearConfirm}
+        title="Clear All Tickets?"
+        message="This will permanently delete all support tickets and their conversation threads from the server and local storage across all connected devices."
+        confirmText="Clear All Tickets"
+        cancelText="Cancel"
+        variant="danger"
+        onConfirm={async () => {
+          setShowClearConfirm(false);
+          await onClearAllTickets();
+        }}
+        onCancel={() => setShowClearConfirm(false)}
+      />
+    )}
   </div>
-);
+  );
+};

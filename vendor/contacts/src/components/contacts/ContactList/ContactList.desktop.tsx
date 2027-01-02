@@ -1,6 +1,6 @@
 import React from 'react';
 import { Upload, Download, PhoneCall, Phone } from 'lucide-react';
-import { Button, DataTable, WhatsAppIcon } from '@geeksman/core-ui';
+import { Button, DataTable, ToolbarOverflowMenu, WhatsAppIcon } from '@geeksman/core-ui';
 import { Contact, formatContactPhones, formatContactEmails } from './useContactList';
 import { AutoLinkByPhoneModal } from '../AutoLinkByPhoneModal';
 import { ContactListRowActions } from './ContactListRowActions';
@@ -244,33 +244,38 @@ export const ContactListDesktop: React.FC<Props> = ({
           onResetAll={onResetAll}
           onRowClick={handleOpenView}
           onExportAll={onExportAll}
+          selectedRowId={typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('highlightedId') : null}
           actionButton={
             <div style={contactListStyles.desktopHeaderActions}>
-              {handleExportAll && (
-                <Button
-                  variant="secondary"
-                  onClick={handleExportAll}
-                  disabled={isExporting}
-                  style={contactListStyles.desktopExportBtn}
-                  title="Export all contacts to Excel (.xlsx)"
-                >
-                  <Download size={16} />
-                  <span>{isExporting ? 'Exporting...' : 'Export All'}</span>
-                </Button>
-              )}
-              <Button
-                variant="secondary"
-                onClick={() => setShowAutoLinkModal(true)}
-                style={contactListStyles.desktopLinkBtn}
-                title="Search by mobile number and auto-link organisation & contact"
-              >
-                <PhoneCall size={16} />
-                <span>Link by Mobile</span>
-              </Button>
-              <Button variant="primary" onClick={onNavigateImport} style={contactListStyles.desktopImportBtn}>
-                <Upload size={16} />
-                <span>Import</span>
-              </Button>
+              <ToolbarOverflowMenu
+                items={[
+                  {
+                    key: 'export-all',
+                    label: isExporting ? 'Exporting...' : 'Export All',
+                    icon: <Download size={15} />,
+                    disabled: isExporting,
+                    hidden: !handleExportAll,
+                    testId: 'btn-export-all-contacts',
+                    title: 'Export all contacts to Excel (.xlsx)',
+                    onClick: () => handleExportAll?.(),
+                  },
+                  {
+                    key: 'link-by-mobile',
+                    label: 'Link by Mobile',
+                    icon: <PhoneCall size={15} color="#0284c7" />,
+                    testId: 'btn-link-by-mobile',
+                    title: 'Search by mobile number and auto-link organisation & contact',
+                    onClick: () => setShowAutoLinkModal(true),
+                  },
+                  {
+                    key: 'import',
+                    label: 'Import',
+                    icon: <Upload size={15} />,
+                    testId: 'btn-import-contacts',
+                    onClick: () => onNavigateImport(),
+                  },
+                ]}
+              />
               <Button variant="primary" onClick={handleOpenCreate} style={contactListStyles.desktopAddBtn}>
                 + Add {getSingular(label)}
               </Button>

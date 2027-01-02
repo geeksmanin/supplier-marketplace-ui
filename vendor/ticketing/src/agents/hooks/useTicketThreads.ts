@@ -22,6 +22,7 @@ import {
   getCachedTicketThreadsFromSQLite,
   upsertTicketThreadsToSQLite,
   deleteTicketThreadFromSQLite,
+  clearAllTicketThreadsFromSQLite,
   getTicketThreadMetricsFromSQLite,
   getCachedTasksFromSQLite,
 } from '../../utils/ticketingLocalDB';
@@ -610,10 +611,18 @@ export function useTicketThreads(customStaffId?: string) {
       patchThreadInPlace(existing.id, patch);
     };
 
+    const handleTicketsCleared = () => {
+      setThreads([]);
+      setTotalCount(0);
+      setActiveThread(null);
+      clearAllTicketThreadsFromSQLite().catch(() => {});
+    };
+
     window.addEventListener('chat_refresh_trigger', handleChatRefresh);
     window.addEventListener('samwad_thread_created', handleThreadCreatedOrUpdated);
     window.addEventListener('samwad_thread_updated', handleThreadCreatedOrUpdated);
     window.addEventListener('samwad_thread_deleted', handleThreadDeleted);
+    window.addEventListener('samwad_tickets_cleared', handleTicketsCleared);
     window.addEventListener('samwad_thread_permission_changed', handleThreadPermissionChanged);
     window.addEventListener('samwad_message_created', handleTicketMessageEvent);
     window.addEventListener('samwad_message_updated', handleTicketMessageEvent);
@@ -625,6 +634,7 @@ export function useTicketThreads(customStaffId?: string) {
       window.removeEventListener('samwad_thread_created', handleThreadCreatedOrUpdated);
       window.removeEventListener('samwad_thread_updated', handleThreadCreatedOrUpdated);
       window.removeEventListener('samwad_thread_deleted', handleThreadDeleted);
+      window.removeEventListener('samwad_tickets_cleared', handleTicketsCleared);
       window.removeEventListener('samwad_thread_permission_changed', handleThreadPermissionChanged);
       window.removeEventListener('samwad_message_created', handleTicketMessageEvent);
       window.removeEventListener('samwad_message_updated', handleTicketMessageEvent);

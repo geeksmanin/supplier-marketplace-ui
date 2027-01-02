@@ -392,7 +392,7 @@ export function useStaffTaskAgent(threadClient?: TaskThreadClient) {
         const created: TaskTicket | null = raw ? normalizeTaskTicket(raw) : null;
         if (!created?.id) {
           setSaveStatus('error');
-          showToast('Failed to create group ticket', 'error');
+          showToast('Failed to create group task', 'error');
           return null;
         }
         setTasks((prev) => [created, ...prev]);
@@ -400,10 +400,11 @@ export function useStaffTaskAgent(threadClient?: TaskThreadClient) {
         setSaveStatus('idle');
         void refreshThreadSummaries();
         return created;
-      } catch (err: any) {
-        console.error('[useStaffTaskAgent] Failed to create group ticket:', err);
+      } catch (err: unknown) {
         setSaveStatus('error');
-        const msg = err?.response?.data?.error?.message || 'Failed to create group ticket';
+        const msg =
+          (err as { response?: { data?: { error?: { message?: string } } } })?.response?.data?.error?.message ||
+          'Failed to create group task';
         showToast(msg, 'error');
         return null;
       } finally {
@@ -436,7 +437,7 @@ export function useStaffTaskAgent(threadClient?: TaskThreadClient) {
         const rawUpdated = await updateTicket(taskId, patch);
         const updated: TaskTicket | null = rawUpdated ? normalizeTaskTicket(rawUpdated) : null;
         if (!updated?.id) {
-          throw new Error('Server did not return updated ticket');
+          throw new Error('Server did not return updated task');
         }
         const finalTask: TaskTicket = {
           ...prevSnapshot,
@@ -532,10 +533,11 @@ export function useStaffTaskAgent(threadClient?: TaskThreadClient) {
         setSaveStatus('idle');
         showToast(`Deleted "${task.title}"`, 'success');
         return true;
-      } catch (err: any) {
-        console.error('[useStaffTaskAgent] Failed to delete group ticket:', err);
+      } catch (err: unknown) {
         setSaveStatus('error');
-        const msg = err?.response?.data?.error?.message || 'Failed to delete group ticket';
+        const msg =
+          (err as { response?: { data?: { error?: { message?: string } } } })?.response?.data?.error?.message ||
+          'Failed to delete group task';
         showToast(msg, 'error');
         return false;
       } finally {

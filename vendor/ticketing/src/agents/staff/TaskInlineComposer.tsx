@@ -55,7 +55,7 @@ export const TaskInlineComposer: React.FC<TaskInlineComposerProps> = ({
     >
       <div className="task-inline-composer-header">
         <span className="task-inline-composer-title">
-          <Sparkles size={14} /> New Group Ticket
+          <Sparkles size={14} /> New Group Task
         </span>
         <button type="button" onClick={onClose} aria-label="Close composer" className="task-icon-plain-btn">
           <X size={15} />
@@ -119,7 +119,7 @@ export const TaskInlineComposer: React.FC<TaskInlineComposerProps> = ({
             testId="inline-add-images-btn"
           />
           <button type="submit" disabled={!canSubmit} className="task-agent-primary-btn">
-            <Send size={13} /> Create Group Ticket
+            <Send size={13} /> Create Group Task
           </button>
         </div>
       </div>
