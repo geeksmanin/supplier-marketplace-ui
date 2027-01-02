@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, DataTable, TableRowActions, Select } from '@geeksman/core-ui';
+import { Button, DataTable, TableRowActions, Select, ToolbarOverflowMenu } from '@geeksman/core-ui';
 import { Plus, Upload, RefreshCw } from 'lucide-react';
 import { SubscriptionsProps, SubscriptionAssignmentStatus } from './Subscriptions.types';
 import { formatSubscriptionProductName } from '../utils/subscriptionPlan';
@@ -86,6 +86,30 @@ export const SubscriptionsDesktop: React.FC<SubscriptionsProps> = ({
                   placeholder="Filter Scope / Assignment"
                 />
               </div>
+              <ToolbarOverflowMenu
+                items={[
+                  {
+                    key: 'import',
+                    label: 'Import',
+                    icon: <Upload size={14} />,
+                    testId: 'btn-import-subscriptions',
+                    onClick: () => setIsImportOpen(true),
+                  },
+                  {
+                    key: 'refresh',
+                    label: 'Refresh',
+                    icon: <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />,
+                    testId: 'btn-refresh-subscriptions',
+                    onClick: () => fetchSubscriptions(),
+                  },
+                  {
+                    key: 'scan-expiry',
+                    label: 'Scan Expiry',
+                    testId: 'btn-scan-expiry',
+                    onClick: () => handleTriggerExpiryCheck(),
+                  },
+                ]}
+              />
               <Button
                 onClick={() => onNavigate?.('/subscriptions/new')}
                 variant="primary"
@@ -97,52 +121,6 @@ export const SubscriptionsDesktop: React.FC<SubscriptionsProps> = ({
                 }}
               >
                 + Add Subscription
-              </Button>
-              <Button
-                onClick={() => setIsImportOpen(true)}
-                variant="secondary"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  backgroundColor: '#ffffff',
-                  border: '1.5px solid #e2e8f0',
-                  color: '#334155',
-                  fontWeight: 800
-                }}
-              >
-                Import
-              </Button>
-              <Button
-                onClick={fetchSubscriptions}
-                variant="secondary"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  backgroundColor: '#ffffff',
-                  border: '1.5px solid #e2e8f0',
-                  color: '#334155',
-                  fontWeight: 800
-                }}
-              >
-                <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
-                Refresh
-              </Button>
-              <Button
-                onClick={handleTriggerExpiryCheck}
-                variant="secondary"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  backgroundColor: '#ffffff',
-                  border: '1.5px solid #e2e8f0',
-                  color: '#334155',
-                  fontWeight: 800
-                }}
-              >
-                Scan Expiry
               </Button>
             </div>
           }

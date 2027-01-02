@@ -1,5 +1,5 @@
 import React from 'react';
-import { DataTable, ConfirmModal } from '@geeksman/core-ui';
+import { DataTable, ConfirmModal, ToolbarOverflowMenu } from '@geeksman/core-ui';
 import {
   META_BLUE,
   MetaBlueTickIcon,
@@ -210,15 +210,21 @@ export const MetaWhatsAppDesktop: React.FC<MetaWhatsAppDesktopProps> = (props) =
             }}
             searchPlaceholder="Search templates by name, category, language…"
             actionButton={
-              <div style={{ display: 'flex', gap: '0.6rem' }}>
+              <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
+                <ToolbarOverflowMenu
+                  items={[
+                    {
+                      key: 'sync-meta',
+                      label: 'Sync from Meta',
+                      hidden: accounts.length === 0,
+                      testId: 'btn-sync-meta-templates',
+                      onClick: () => accounts.length > 0 && handleSyncTemplates(accounts[0].id),
+                    },
+                  ]}
+                />
                 <button type="button" onClick={openCreateTemplateModal} style={metaStyles.primaryBtn}>
                   + Create Template
                 </button>
-                {accounts.length > 0 && (
-                  <button type="button" onClick={() => handleSyncTemplates(accounts[0].id)} style={metaStyles.cancelBtn}>
-                    🔄 Sync from Meta
-                  </button>
-                )}
               </div>
             }
           />
